@@ -1,0 +1,451 @@
+/* ============================================================================
+   CIRA Motion Primitives & Reduced-Motion Guardrails
+   Built strictly on tokens.css curves (--ease-out, --ease-in-out, --ease-drawer)
+   and durations (--dur-press, --dur-fast, --dur-ui, --dur-drawer).
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. Interruptible CSS Grid Disclosures
+      Asymmetric timing: enter 220ms var(--ease-out), exit 170ms var(--ease-out).
+      Preserves .collapse-wrapper / .collapse-inner / .open selectors so
+      Conversation.tsx revealStep() getAnimations() and ProjectNavigation.tsx
+      continue working seamlessly.
+   ---------------------------------------------------------------------------- */
+
+.ui-disclosure,
+.collapse-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 170ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    opacity 120ms ease;
+}
+
+.ui-disclosure.is-open,
+.collapse-wrapper.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--dur-ui, 220ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    opacity 180ms ease;
+}
+
+.ui-disclosure-inner,
+.collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.ui-disclosure-chevron,
+.step-chevron,
+.summary-icon > svg:not(.pulse-icon) {
+  flex-shrink: 0;
+  transition: transform 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.ui-disclosure-chevron.is-open,
+.rotated {
+  transform: rotate(90deg);
+}
+
+/* ----------------------------------------------------------------------------
+   2. Continuous Status & Progress Indicators (Shimmer, Spinner, Pulse)
+   ---------------------------------------------------------------------------- */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin,
+.spinner {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+}
+
+.pulse-icon {
+  color: var(--accent);
+  animation: pulseGlow 1.6s var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1)) infinite;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .shimmer-text,
+  .workflow-stage-label.is-flowing,
+  .workflow-stage.is-current .workflow-stage-label.is-flowing {
+    background-image: linear-gradient(
+      90deg,
+      var(--shimmer-base, #58635c) 0%,
+      var(--shimmer-base, #58635c) 35%,
+      var(--shimmer-peak, #85948a) 50%,
+      var(--shimmer-base, #58635c) 65%,
+      var(--shimmer-base, #58635c) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: shimmerSweep 2.1s linear infinite;
+  }
+
+  .shimmer-text code,
+  .shimmer-text .step-verb,
+  .shimmer-text .step-subject {
+    color: inherit;
+    -webkit-text-fill-color: inherit;
+  }
+}
+
+.motion-paused .shimmer-text,
+.motion-paused .workflow-stage-label.is-flowing {
+  animation-play-state: paused;
+}
+
+/* ----------------------------------------------------------------------------
+   3. Origin-Aware Popover & Toast Transitions (Interruptible CSS Transitions)
+      Uses individual translate/scale properties so .toast transform: translateX(-50%)
+      remains undisturbed. Always enters from an already-visible near-full scale.
+   ---------------------------------------------------------------------------- */
+
+.animate-popover,
+.ui-select-popup {
+  --popover-origin: top left;
+  --popover-offset-y: -4px;
+  animation: none;
+  transform-origin: var(--popover-origin);
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    opacity 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    translate 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    scale 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.animate-popover[data-placement="bottom"],
+.ui-select-popup[data-placement="bottom"] {
+  --popover-origin: top center;
+  --popover-offset-y: -5px;
+}
+
+.animate-popover[data-placement="top"],
+.ui-select-popup[data-placement="top"] {
+  --popover-origin: bottom center;
+  --popover-offset-y: 5px;
+}
+
+.animate-popover[data-placement="top-start"],
+.control-popover.model-popover,
+.control-popover.permission-popover {
+  --popover-origin: bottom left;
+  --popover-offset-y: 5px;
+}
+
+.animate-popover[data-placement="top-end"],
+.control-popover.context-popover {
+  --popover-origin: bottom right;
+  --popover-offset-y: 5px;
+}
+
+.animate-popover[data-placement="bottom-start"] {
+  --popover-origin: top left;
+  --popover-offset-y: -5px;
+}
+
+.animate-popover[data-placement="bottom-end"] {
+  --popover-origin: top right;
+  --popover-offset-y: -5px;
+}
+
+.toast.animate-popover {
+  --popover-origin: bottom center;
+  --popover-offset-y: 6px;
+  transition:
+    opacity 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    translate 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    scale 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.animate-popover[data-state="closed"],
+.ui-select-popup[data-state="closed"] {
+  opacity: 0;
+  translate: 0 var(--popover-offset-y);
+  scale: 0.96;
+  pointer-events: none;
+  transition:
+    opacity 130ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    translate 130ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    scale 130ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+@starting-style {
+  .animate-popover,
+  .ui-select-popup {
+    opacity: 0;
+    translate: 0 var(--popover-offset-y);
+    scale: 0.96;
+  }
+
+  .toast.animate-popover {
+    opacity: 0;
+    translate: 0 6px;
+    scale: 0.97;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   4. Fresh-Turn Entrance, Scroll Anchoring & Instant Keyboard Controls
+   ---------------------------------------------------------------------------- */
+
+[data-enter="fresh"] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    translate 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+@starting-style {
+  [data-enter="fresh"] {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+.motion-fade-in {
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+@starting-style {
+  .motion-fade-in {
+    opacity: 0;
+  }
+}
+
+.conversation-scroll {
+  overflow-anchor: auto;
+}
+
+.scroll-anchor-none,
+.conversation-bottom-anchor {
+  overflow-anchor: none;
+}
+
+/* High-frequency keyboard actions stay strictly zero-animation. */
+.ui-select-option,
+[data-instant],
+.motion-instant {
+  transition-duration: 0ms;
+  animation: none;
+}
+
+/* ----------------------------------------------------------------------------
+   5. Pointer-Gated Hover & Press Micro-Interactions
+      Displacement hover effects run strictly on fine-pointer hover devices.
+   ---------------------------------------------------------------------------- */
+
+.motion-press {
+  transition:
+    transform var(--dur-press, 140ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    background-color var(--dur-fast, 160ms) ease,
+    border-color var(--dur-fast, 160ms) ease,
+    color var(--dur-fast, 160ms) ease;
+}
+
+.motion-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.motion-hover-lift {
+  transition:
+    translate var(--dur-fast, 160ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    background-color var(--dur-fast, 160ms) ease,
+    border-color var(--dur-fast, 160ms) ease,
+    color var(--dur-fast, 160ms) ease,
+    box-shadow var(--dur-fast, 160ms) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-hover-lift:hover:not(:disabled),
+  .experiment-source-chip:hover:not(:disabled),
+  .latest-button:hover:not(:disabled) {
+    translate: 0 -1px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .motion-hover-lift:hover,
+  .experiment-source-chip:hover,
+  .latest-button:hover,
+  .onboarding-shell .onboarding-persona:hover,
+  .setup-persona.setup-persona-card-col:hover {
+    transform: none;
+    translate: none;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   6. Single Authoritative Reduced-Motion Policy
+      Removes displacement, scale, rotation, and shimmer motion while
+      preserving gentle 140ms ease opacity/color/background-color transitions.
+   ---------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .conversation-scroll,
+  .onboarding-shell {
+    scroll-behavior: auto;
+  }
+
+  .spin,
+  .spinner,
+  .pulse-icon,
+  .sheet[open],
+  .sheet[open]::backdrop,
+  .setup-dialog[open],
+  .setup-page,
+  .onboarding-page,
+  .onboarding-shell .onboarding-stage.enter-right,
+  .onboarding-shell .onboarding-stage.enter-left,
+  .onboarding-shell .onboarding-disclosure,
+  .onboarding-shell .onboarding-ssh-trust,
+  .compact-experiment,
+  .experiment-confirmed-summary,
+  .experiment-disclosure[open] > :not(summary) {
+    animation: none;
+  }
+
+  .shimmer-text,
+  :root[data-theme="dark"] .shimmer-text {
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--muted);
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+  }
+
+  .workflow-stage-label.is-flowing,
+  .workflow-stage.is-current .workflow-stage-label.is-flowing,
+  :root[data-theme="dark"] .workflow-stage-label.is-flowing {
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--ink);
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+  }
+
+  .ui-disclosure,
+  .ui-disclosure.is-open,
+  .collapse-wrapper,
+  .collapse-wrapper.open,
+  .experiment-collapse,
+  .experiment-collapse.is-open {
+    transition: opacity 140ms ease;
+  }
+
+  .ui-disclosure-chevron,
+  .step-chevron,
+  .summary-icon > svg,
+  .ui-select > svg,
+  .experiment-expand svg,
+  .experiment-disclosure > summary::after,
+  .workflow-result-disclosure > summary svg {
+    transition: none;
+  }
+
+  .animate-popover,
+  .animate-popover[data-state="closed"],
+  .ui-select-popup,
+  .ui-select-popup[data-state="closed"],
+  .toast.animate-popover,
+  .web-cite-popover,
+  .latest-button,
+  [data-enter="fresh"],
+  .motion-fade-in {
+    translate: none;
+    scale: 1;
+    transition: opacity 140ms ease;
+  }
+
+  .web-cite-pill:hover .web-cite-pill-ext,
+  .web-cite-pill.is-highlighted .web-cite-pill-ext,
+  .web-cite-popover:hover .web-cite-popover-arrow,
+  .web-search-result-link:hover .web-search-result-arrow {
+    transform: none;
+  }
+
+  @starting-style {
+    .animate-popover,
+    .ui-select-popup,
+    .toast.animate-popover,
+    [data-enter="fresh"],
+    .motion-fade-in {
+      opacity: 0;
+      translate: none;
+      scale: 1;
+    }
+  }
+
+  .project-sidebar,
+  .right-rail,
+  .mobile-scrim {
+    transition: opacity 140ms ease;
+  }
+
+  button:active:not(:disabled),
+  .motion-press:active:not(:disabled),
+  .onboarding-shell .primary:active:not(:disabled) {
+    transform: none;
+  }
+
+  .motion-press,
+  .motion-hover-lift,
+  .experiment-source-chip,
+  .latest-button,
+  .math-tools,
+  .onboarding-shell .onboarding-persona,
+  .setup-persona.setup-persona-card-col,
+  .experiment-map-import button,
+  .experiment-map-import .map-dropzone {
+    transition:
+      opacity 140ms ease,
+      color 140ms ease,
+      background-color 140ms ease,
+      border-color 140ms ease;
+  }
+
+  .motion-hover-lift:hover,
+  .experiment-source-chip:hover,
+  .latest-button:hover,
+  .onboarding-shell .onboarding-persona:hover,
+  .onboarding-shell .onboarding-persona:hover:not(:has(input:disabled)),
+  .setup-persona.setup-persona-card-col:hover {
+    transform: none;
+    translate: none;
+  }
+}

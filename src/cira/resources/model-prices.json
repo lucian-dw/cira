@@ -1,0 +1,11 @@
+{
+  "deepseek-official:deepseek-flash": {
+    "version": "deepseek-flash-20261031",
+    "currency": "USD",
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "tariffs": {
+      "off_peak": {"input_per_million": "0.15", "cache_read_per_million": "0.003", "output_per_million": "0.6"},
+      "weekday_peak": {"input_per_million": "0.3", "cache_read_per_million": "0.006", "output_per_million": "1.2"}
+    }
+  }
+}

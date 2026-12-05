@@ -1,0 +1,3437 @@
+{
+  "revision": "providers-v1:ct-5a0f353:eit-eba33e3:fttt-e61f61d:usct-bb1e326",
+  "algorithms": [
+    {
+      "library_id": "ct",
+      "algorithm_id": "admm",
+      "variant": "parallel_2d",
+      "display_name": "ADMM",
+      "family": "variational",
+      "description": "L2 composite ADMM.",
+      "objective": "composite_regularized_least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "asd_pocs_tv",
+      "variant": "parallel_2d",
+      "display_name": "asd_pocs_tv",
+      "family": "constrained_variational",
+      "description": "Nonnegative unwhitened residual-ball constrained TV.",
+      "objective": "residual_ball_constrained_tv",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "budgeted_dps",
+      "variant": "fan_2d",
+      "display_name": "Budgeted DPS",
+      "family": "deep",
+      "description": "Explicit source-subset DPS conditioning. Experimental: requires an explicit schedule; torch parallel_2d without detector_mask only. No validated recommended schedule.",
+      "objective": "Explicit source-subset DPS conditioning.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "budgeted_dps",
+      "variant": "parallel_2d",
+      "display_name": "Budgeted DPS",
+      "family": "deep",
+      "description": "Explicit source-subset DPS conditioning. Experimental: requires an explicit schedule; torch parallel_2d without detector_mask only. No validated recommended schedule.",
+      "objective": "Explicit source-subset DPS conditioning.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "cg",
+      "variant": "cone_3d",
+      "display_name": "CG",
+      "family": "iterative",
+      "description": "Independent Hermitian positive definite normal-system CG.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "cg",
+      "variant": "fan_2d",
+      "display_name": "CG",
+      "family": "iterative",
+      "description": "Independent Hermitian positive definite normal-system CG.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "cg",
+      "variant": "parallel_2d",
+      "display_name": "CG",
+      "family": "iterative",
+      "description": "Independent Hermitian positive definite normal-system CG.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "cg",
+      "variant": "parallel_3d",
+      "display_name": "CG",
+      "family": "iterative",
+      "description": "Independent Hermitian positive definite normal-system CG.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "cgls",
+      "variant": "cone_3d",
+      "display_name": "CGLS",
+      "family": "iterative",
+      "description": "Augmented forward/adjoint conjugate-gradient least squares.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "cgls",
+      "variant": "fan_2d",
+      "display_name": "CGLS",
+      "family": "iterative",
+      "description": "Augmented forward/adjoint conjugate-gradient least squares.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "cgls",
+      "variant": "parallel_2d",
+      "display_name": "CGLS",
+      "family": "iterative",
+      "description": "Augmented forward/adjoint conjugate-gradient least squares.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "cgls",
+      "variant": "parallel_3d",
+      "display_name": "CGLS",
+      "family": "iterative",
+      "description": "Augmented forward/adjoint conjugate-gradient least squares.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "constrained_pdhg",
+      "variant": "parallel_2d",
+      "display_name": "constrained_pdhg",
+      "family": "constrained_variational",
+      "description": "Nonnegative unwhitened residual-ball constrained TV.",
+      "objective": "residual_ball_constrained_tv",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "ddim_dds",
+      "variant": "fan_2d",
+      "display_name": "DDS（Decomposed Diffusion Sampler，DDIM 版）",
+      "family": "deep",
+      "description": "DDIM 采样中对 Tweedie 估计做 CG 数据一致性。",
+      "objective": "DDIM 采样中对 Tweedie 估计做 CG 数据一致性。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "ddim_dds",
+      "variant": "parallel_2d",
+      "display_name": "DDS（Decomposed Diffusion Sampler，DDIM 版）",
+      "family": "deep",
+      "description": "DDIM 采样中对 Tweedie 估计做 CG 数据一致性。",
+      "objective": "DDIM 采样中对 Tweedie 估计做 CG 数据一致性。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "diffstategrad",
+      "variant": "fan_2d",
+      "display_name": "DiffStateGrad",
+      "family": "deep",
+      "description": "在 ReSample 的一致性优化中把梯度投影到扩散状态的低秩子空间。",
+      "objective": "在 ReSample 的一致性优化中把梯度投影到扩散状态的低秩子空间。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-latent"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "diffstategrad",
+      "variant": "parallel_2d",
+      "display_name": "DiffStateGrad",
+      "family": "deep",
+      "description": "在 ReSample 的一致性优化中把梯度投影到扩散状态的低秩子空间。",
+      "objective": "在 ReSample 的一致性优化中把梯度投影到扩散状态的低秩子空间。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-latent"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "dip",
+      "variant": "fan_2d",
+      "display_name": "DIP（Deep Image Prior）",
+      "family": "deep",
+      "description": "用随机初始化 CNN 的结构先验，逐例拟合测量。",
+      "objective": "用随机初始化 CNN 的结构先验，逐例拟合测量。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "no pretrained weights"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "dip",
+      "variant": "parallel_2d",
+      "display_name": "DIP（Deep Image Prior）",
+      "family": "deep",
+      "description": "用随机初始化 CNN 的结构先验，逐例拟合测量。",
+      "objective": "用随机初始化 CNN 的结构先验，逐例拟合测量。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "no pretrained weights"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "dmplug",
+      "variant": "fan_2d",
+      "display_name": "DMPlug",
+      "family": "deep",
+      "description": "把整条短采样轨迹视为可微映射，优化初始噪声。",
+      "objective": "把整条短采样轨迹视为可微映射，优化初始噪声。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "dmplug",
+      "variant": "parallel_2d",
+      "display_name": "DMPlug",
+      "family": "deep",
+      "description": "把整条短采样轨迹视为可微映射，优化初始噪声。",
+      "objective": "把整条短采样轨迹视为可微映射，优化初始噪声。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "dps",
+      "variant": "fan_2d",
+      "display_name": "DPS（Diffusion Posterior Sampling）",
+      "family": "deep",
+      "description": "在 DDPM 反向采样中注入测量残差梯度。",
+      "objective": "在 DDPM 反向采样中注入测量残差梯度。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "dps",
+      "variant": "parallel_2d",
+      "display_name": "DPS（Diffusion Posterior Sampling）",
+      "family": "deep",
+      "description": "在 DDPM 反向采样中注入测量残差梯度。",
+      "objective": "在 DDPM 反向采样中注入测量残差梯度。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "fbp",
+      "variant": "fan_2d",
+      "display_name": "FBP",
+      "family": "analytical",
+      "description": "Filtered backprojection.",
+      "objective": "filtered_backprojection",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "fbp",
+      "variant": "parallel_2d",
+      "display_name": "FBP",
+      "family": "analytical",
+      "description": "Filtered backprojection.",
+      "objective": "filtered_backprojection",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "fbp",
+      "variant": "parallel_3d",
+      "display_name": "FBP",
+      "family": "analytical",
+      "description": "Filtered backprojection.",
+      "objective": "filtered_backprojection",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "fdk",
+      "variant": "cone_3d",
+      "display_name": "FDK",
+      "family": "analytical_3d",
+      "description": "Cone-beam Feldkamp-Davis-Kress reconstruction.",
+      "objective": "fdk_filter_backprojection",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "ASTRA CUDA",
+        "CUDA",
+        "ASTRA",
+        "cone_3d",
+        "cubic_voxels"
+      ],
+      "supported_devices": [
+        "cuda"
+      ],
+      "implemented": true,
+      "deployment_blockers": [
+        "FDK capability unavailable: ASTRA CUDA isolation is not validated in this deployment"
+      ]
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "fista",
+      "variant": "parallel_2d",
+      "display_name": "FISTA",
+      "family": "variational",
+      "description": "Composite L2 FISTA with checked smooth majorization.",
+      "objective": "composite_regularized_least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "hybridreg",
+      "variant": "fan_2d",
+      "display_name": "HybridReg",
+      "family": "deep",
+      "description": "RED-diff 的相关噪声 + 混合正则变体。",
+      "objective": "RED-diff 的相关噪声 + 混合正则变体。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "hybridreg",
+      "variant": "parallel_2d",
+      "display_name": "HybridReg",
+      "family": "deep",
+      "description": "RED-diff 的相关噪声 + 混合正则变体。",
+      "objective": "RED-diff 的相关噪声 + 混合正则变体。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "inr",
+      "variant": "fan_2d",
+      "display_name": "INR（SIREN 隐式神经表示）",
+      "family": "deep",
+      "description": "用坐标 MLP 表示图像，逐例拟合测量。",
+      "objective": "用坐标 MLP 表示图像，逐例拟合测量。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "no pretrained weights"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "inr",
+      "variant": "parallel_2d",
+      "display_name": "INR（SIREN 隐式神经表示）",
+      "family": "deep",
+      "description": "用坐标 MLP 表示图像，逐例拟合测量。",
+      "objective": "用坐标 MLP 表示图像，逐例拟合测量。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "no pretrained weights"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "landweber",
+      "variant": "cone_3d",
+      "display_name": "Landweber",
+      "family": "iterative",
+      "description": "Augmented quadratic gradient iteration; bounded legacy path is projected L2.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "landweber",
+      "variant": "fan_2d",
+      "display_name": "Landweber",
+      "family": "iterative",
+      "description": "Augmented quadratic gradient iteration; bounded legacy path is projected L2.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "landweber",
+      "variant": "parallel_2d",
+      "display_name": "Landweber",
+      "family": "iterative",
+      "description": "Augmented quadratic gradient iteration; bounded legacy path is projected L2.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "landweber",
+      "variant": "parallel_3d",
+      "display_name": "Landweber",
+      "family": "iterative",
+      "description": "Augmented quadratic gradient iteration; bounded legacy path is projected L2.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "lsqr",
+      "variant": "cone_3d",
+      "display_name": "LSQR",
+      "family": "iterative",
+      "description": "Augmented real or complex Golub-Kahan bidiagonalization.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "lsqr",
+      "variant": "fan_2d",
+      "display_name": "LSQR",
+      "family": "iterative",
+      "description": "Augmented real or complex Golub-Kahan bidiagonalization.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "lsqr",
+      "variant": "parallel_2d",
+      "display_name": "LSQR",
+      "family": "iterative",
+      "description": "Augmented real or complex Golub-Kahan bidiagonalization.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "lsqr",
+      "variant": "parallel_3d",
+      "display_name": "LSQR",
+      "family": "iterative",
+      "description": "Augmented real or complex Golub-Kahan bidiagonalization.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "mcg",
+      "variant": "fan_2d",
+      "display_name": "MCG（Manifold-Constrained Gradient）",
+      "family": "deep",
+      "description": "梯度引导后再投影到测量约束。",
+      "objective": "梯度引导后再投影到测量约束。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "mcg",
+      "variant": "parallel_2d",
+      "display_name": "MCG（Manifold-Constrained Gradient）",
+      "family": "deep",
+      "description": "梯度引导后再投影到测量约束。",
+      "objective": "梯度引导后再投影到测量约束。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "mlem",
+      "variant": "parallel_2d",
+      "display_name": "MLEM",
+      "family": "statistical",
+      "description": "Maximum-likelihood EM for nonnegative count/intensity data.",
+      "objective": "poisson_likelihood",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "os_sart",
+      "variant": "parallel_2d",
+      "display_name": "OS-SART",
+      "family": "iterative",
+      "description": "Ordered-subsets SART.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "osem",
+      "variant": "parallel_2d",
+      "display_name": "OSEM",
+      "family": "statistical",
+      "description": "Ordered-subsets EM for nonnegative count/intensity data.",
+      "objective": "poisson_likelihood",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "pdhg",
+      "variant": "parallel_2d",
+      "display_name": "PDHG",
+      "family": "variational",
+      "description": "L2 composite PDHG.",
+      "objective": "composite_regularized_least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "pgdm",
+      "variant": "fan_2d",
+      "display_name": "ΠGDM（Pseudoinverse-Guided Diffusion）",
+      "family": "deep",
+      "description": "用伪逆构造引导方向的 DDIM 采样。",
+      "objective": "用伪逆构造引导方向的 DDIM 采样。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "pgdm",
+      "variant": "parallel_2d",
+      "display_name": "ΠGDM（Pseudoinverse-Guided Diffusion）",
+      "family": "deep",
+      "description": "用伪逆构造引导方向的 DDIM 采样。",
+      "objective": "用伪逆构造引导方向的 DDIM 采样。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "pmf_dds",
+      "variant": "fan_2d",
+      "display_name": "pMF-DDS（mean-flow 先验 + 每步 CG）",
+      "family": "deep",
+      "description": "2048² pixel MeanFlow 先验的 DDS 采样，每步做 Tikhonov-CG 数据一致性。",
+      "objective": "2048² pixel MeanFlow 先验的 DDS 采样，每步做 Tikhonov-CG 数据一致性。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "pmf"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "pmf_dds",
+      "variant": "parallel_2d",
+      "display_name": "pMF-DDS（mean-flow 先验 + 每步 CG）",
+      "family": "deep",
+      "description": "2048² pixel MeanFlow 先验的 DDS 采样，每步做 Tikhonov-CG 数据一致性。",
+      "objective": "2048² pixel MeanFlow 先验的 DDS 采样，每步做 Tikhonov-CG 数据一致性。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "pmf"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "pmf_lora_dds",
+      "variant": "fan_2d",
+      "display_name": "pMF-LoRA-DDS（在环 LoRA 自适应）",
+      "family": "deep",
+      "description": "pMF-DDS 的每个采样步先用测量残差更新 LoRA，再做 DDS 校正，用于分布外数据。",
+      "objective": "pMF-DDS 的每个采样步先用测量残差更新 LoRA，再做 DDS 校正，用于分布外数据。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "pmf"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "pmf_lora_dds",
+      "variant": "parallel_2d",
+      "display_name": "pMF-LoRA-DDS（在环 LoRA 自适应）",
+      "family": "deep",
+      "description": "pMF-DDS 的每个采样步先用测量残差更新 LoRA，再做 DDS 校正，用于分布外数据。",
+      "objective": "pMF-DDS 的每个采样步先用测量残差更新 LoRA，再做 DDS 校正，用于分布外数据。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "pmf"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "psld",
+      "variant": "fan_2d",
+      "display_name": "PSLD（潜空间后验采样）",
+      "family": "deep",
+      "description": "在 VQ 潜空间做 DPS 式引导并加潜变量一致性项。",
+      "objective": "在 VQ 潜空间做 DPS 式引导并加潜变量一致性项。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-latent"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "psld",
+      "variant": "parallel_2d",
+      "display_name": "PSLD（潜空间后验采样）",
+      "family": "deep",
+      "description": "在 VQ 潜空间做 DPS 式引导并加潜变量一致性项。",
+      "objective": "在 VQ 潜空间做 DPS 式引导并加潜变量一致性项。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-latent"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "reddiff",
+      "variant": "fan_2d",
+      "display_name": "RED-diff",
+      "family": "deep",
+      "description": "以扩散去噪器为正则项，用 Adam 直接优化图像。",
+      "objective": "以扩散去噪器为正则项，用 Adam 直接优化图像。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "reddiff",
+      "variant": "parallel_2d",
+      "display_name": "RED-diff",
+      "family": "deep",
+      "description": "以扩散去噪器为正则项，用 Adam 直接优化图像。",
+      "objective": "以扩散去噪器为正则项，用 Adam 直接优化图像。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-pixel"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "resample",
+      "variant": "fan_2d",
+      "display_name": "ReSample",
+      "family": "deep",
+      "description": "潜空间 DDIM 中做硬数据一致性优化并随机重采样。",
+      "objective": "潜空间 DDIM 中做硬数据一致性优化并随机重采样。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-latent"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "resample",
+      "variant": "parallel_2d",
+      "display_name": "ReSample",
+      "family": "deep",
+      "description": "潜空间 DDIM 中做硬数据一致性优化并随机重采样。",
+      "objective": "潜空间 DDIM 中做硬数据一致性优化并随机重采样。",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "2D differentiable operator",
+        "dm4ct-latent"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "sart",
+      "variant": "parallel_2d",
+      "display_name": "SART",
+      "family": "iterative",
+      "description": "Ordered row-action reconstruction.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "sirt",
+      "variant": "cone_3d",
+      "display_name": "SIRT",
+      "family": "iterative",
+      "description": "Simultaneous iterative reconstruction.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "sirt",
+      "variant": "fan_2d",
+      "display_name": "SIRT",
+      "family": "iterative",
+      "description": "Simultaneous iterative reconstruction.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "sirt",
+      "variant": "parallel_2d",
+      "display_name": "SIRT",
+      "family": "iterative",
+      "description": "Simultaneous iterative reconstruction.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "sirt",
+      "variant": "parallel_3d",
+      "display_name": "SIRT",
+      "family": "iterative",
+      "description": "Simultaneous iterative reconstruction.",
+      "objective": "least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "tikhonov",
+      "variant": "parallel_2d",
+      "display_name": "Tikhonov",
+      "family": "variational",
+      "description": "Quadratic Tikhonov reconstruction.",
+      "objective": "quadratic_regularized_least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "ct",
+      "algorithm_id": "tv_fista",
+      "variant": "parallel_2d",
+      "display_name": "TV-FISTA",
+      "family": "variational",
+      "description": "TV-regularized FISTA.",
+      "objective": "tv_regularized_least_squares",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "line_integral"
+      ],
+      "model_requirements": [
+        "geometry",
+        "measurement"
+      ],
+      "runtime_requirements": [
+        "linear_operator"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "admm",
+      "variant": "periodic",
+      "family": "admm",
+      "objective": "0.5 sum W |Ax-y|^2 + strength R(x), optional real box; TV+Haar uses separate haar_strength",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "2D scalar known PSF, gain=1, background=0"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "admm",
+      "variant": "zero",
+      "family": "admm",
+      "objective": "0.5 sum W |Ax-y|^2 + strength R(x), optional real box; TV+Haar uses separate haar_strength",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "2D scalar known PSF, gain=1, background=0"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "blind_dcp",
+      "variant": "periodic",
+      "family": "blind_dcp",
+      "objective": "Alternating dark-channel/gradient sparse latent estimation and constrained kernel ridge fitting; final p=0.5 Hyper-Laplacian recovery.",
+      "task_types": [
+        "blind_deconvolution"
+      ],
+      "outputs": [
+        "reconstruction",
+        "psf"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "kernel_shape"
+      ],
+      "runtime_requirements": [
+        "2D grayscale or channel-last, shared spatially invariant PSF; periodic Gaussian model; explicit odd model.kernel_shape; final Hyper-Laplacian p=0.5 HQS"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "blind_l0",
+      "variant": "periodic",
+      "family": "blind_l0",
+      "objective": "Alternating near-L0 gradient latent estimation and constrained kernel ridge fitting; final p=0.5 Hyper-Laplacian recovery.",
+      "task_types": [
+        "blind_deconvolution"
+      ],
+      "outputs": [
+        "reconstruction",
+        "psf"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "kernel_shape"
+      ],
+      "runtime_requirements": [
+        "2D grayscale or channel-last, shared spatially invariant PSF; periodic Gaussian model; explicit odd model.kernel_shape; final Hyper-Laplacian p=0.5 HQS"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "cg",
+      "variant": "periodic",
+      "family": "cg",
+      "objective": "0.5 sum Q |Ax-y|^2 + 0.5 strength ||Lx||^2; unconstrained",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "Real scalar 2D known PSF; periodic or zero convolution boundary"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "cgls",
+      "variant": "periodic",
+      "family": "cgls",
+      "objective": "0.5 sum Q |Ax-y|^2 + 0.5 strength ||Lx||^2; unconstrained",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "Real scalar 2D known PSF; periodic or zero convolution boundary"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "fista",
+      "variant": "periodic",
+      "family": "fista",
+      "objective": "0.5 sum W |Ax-y|^2 + strength R(x), optional real box",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "2D scalar known PSF, gain=1, background=0"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "fista",
+      "variant": "zero",
+      "family": "fista",
+      "objective": "0.5 sum W |Ax-y|^2 + strength R(x), optional real box",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "2D scalar known PSF, gain=1, background=0"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "hyper_laplacian",
+      "variant": "periodic",
+      "family": "hyper_laplacian",
+      "objective": "0.5 ||Hx-y||^2 + lam sum |Dx|^p; nonconvex finite-penalty HQS, not exact global minimization.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "Periodic Gaussian 2D/3D anisotropic sum |Dx|^p; 0<p<1; finite penalty HQS; unconstrained"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "landweber",
+      "variant": "periodic",
+      "family": "landweber",
+      "objective": "0.5 sum Q |Ax-y|^2 + 0.5 strength ||Lx||^2; unconstrained",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "Real scalar 2D known PSF; periodic or zero convolution boundary"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "lsqr",
+      "variant": "periodic",
+      "family": "lsqr",
+      "objective": "0.5 sum Q |Ax-y|^2 + 0.5 strength ||Lx||^2; unconstrained",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "Real scalar 2D known PSF; periodic or zero convolution boundary"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "pdhg",
+      "variant": "periodic",
+      "family": "pdhg",
+      "objective": "0.5 sum W |Ax-y|^2 + strength R(x), optional real box",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "2D scalar known PSF, gain=1, background=0"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "pdhg",
+      "variant": "zero",
+      "family": "pdhg",
+      "objective": "0.5 sum W |Ax-y|^2 + strength R(x), optional real box",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "2D scalar known PSF, gain=1, background=0"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "richardson_lucy",
+      "variant": "periodic",
+      "family": "richardson_lucy",
+      "objective": "sum (gain Hx+b - y log(gain Hx+b)), x>=0; emission Poisson multiplicative update.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "Nonnegative Poisson model; matched adjoint and boundary sensitivity"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "richardson_lucy",
+      "variant": "zero",
+      "family": "richardson_lucy",
+      "objective": "sum (gain Hx+b - y log(gain Hx+b)), x>=0; emission Poisson multiplicative update.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "Nonnegative Poisson model; matched adjoint and boundary sensitivity"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "rl_tv",
+      "variant": "periodic",
+      "family": "rl_tv",
+      "objective": "Emission Poisson NLL + lam sum sqrt(||Dx||_2^2+tv_epsilon^2); Dey multiplicative update requires positive denominator.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "Periodic 2D/3D smoothed Dey multiplicative RL-TV; Poisson gain=1; positive denominator required"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "tv_admm",
+      "variant": "periodic",
+      "family": "tv_admm",
+      "objective": "D(Hx+b,y) + lam sum ||Dx||_2; periodic FFT ADMM; Poisson also enforces x>=0.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "Periodic 2D/3D Gaussian or emission Poisson Hx+b; isotropic TV; independent channels"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "deconvolution",
+      "algorithm_id": "wiener_hunt",
+      "variant": "periodic",
+      "family": "wiener_hunt",
+      "objective": "0.5 ||Hx-y||^2 + 0.5 balance ||Laplacian(x)||^2, periodic FFT direct solution.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "image"
+      ],
+      "required_inputs": [
+        "observation",
+        "psf"
+      ],
+      "model_requirements": [
+        "axes",
+        "boundary",
+        "psf_origin"
+      ],
+      "runtime_requirements": [
+        "Periodic convolution; quadratic Gaussian model"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "eit",
+      "algorithm_id": "lbfgsb_tv",
+      "variant": "cem",
+      "display_name": "L-BFGS-B + TV · CEM",
+      "family": "nonlinear_variational",
+      "description": "EIT P1 FEM / discrete adjoint / L-BFGS-B + smoothed TV",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "conductivity_S_m"
+      ],
+      "required_observation_domains": [
+        "boundary_voltage"
+      ],
+      "runtime_requirements": [
+        "numpy",
+        "scipy",
+        "h5py",
+        "pydantic",
+        "PyYAML"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "eit",
+      "algorithm_id": "lbfgsb_tv",
+      "variant": "continuum",
+      "display_name": "L-BFGS-B + TV · continuum",
+      "family": "nonlinear_variational",
+      "description": "EIT P1 FEM / discrete adjoint / L-BFGS-B + smoothed TV",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "conductivity_S_m"
+      ],
+      "required_observation_domains": [
+        "boundary_voltage"
+      ],
+      "runtime_requirements": [
+        "numpy",
+        "scipy",
+        "h5py",
+        "pydantic",
+        "PyYAML"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "fttt",
+      "algorithm_id": "dip",
+      "variant": "dip",
+      "display_name": "DIP",
+      "family": "eikonal",
+      "description": "First-arrival travel-time DIP reconstruction.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "sound_speed_mps"
+      ],
+      "required_observation_domains": [
+        "features"
+      ],
+      "runtime_requirements": [
+        "torch>=2.0",
+        "numpy",
+        "scipy"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "fttt",
+      "algorithm_id": "dps",
+      "variant": "dps",
+      "display_name": "DPS",
+      "family": "eikonal",
+      "description": "First-arrival travel-time DPS reconstruction.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "sound_speed_mps"
+      ],
+      "required_observation_domains": [
+        "features"
+      ],
+      "runtime_requirements": [
+        "torch>=2.0",
+        "numpy",
+        "scipy",
+        "compatible_usct.fttt.prior.v1_checkpoint"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "fttt",
+      "algorithm_id": "inr",
+      "variant": "inr",
+      "display_name": "INR",
+      "family": "eikonal",
+      "description": "First-arrival travel-time INR reconstruction.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "sound_speed_mps"
+      ],
+      "required_observation_domains": [
+        "features"
+      ],
+      "runtime_requirements": [
+        "torch>=2.0",
+        "numpy",
+        "scipy"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "admm",
+      "variant": "cartesian",
+      "family": "admm",
+      "objective": "0.5 sum W |Ax-y|^2 + strength R(x); TV+Haar uses separate haar_strength",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps",
+        "sampling_mask"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "2D Cartesian complex SENSE",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "cg",
+      "variant": "cartesian",
+      "family": "cg",
+      "objective": "0.5 sum Q |Ax-y|^2 + 0.5 strength ||Lx||^2; unconstrained",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps",
+        "sampling_mask"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "Native complex 2D Cartesian SENSE",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "cg_sense",
+      "variant": "cartesian",
+      "family": "cg_sense",
+      "objective": "0.5 sum W|PFSx-y|^2 + 0.5 lam ||x||^2, complex Hermitian CG.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "Cartesian or non-Cartesian; solves weighted complex normal equations",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "cg_sense",
+      "variant": "noncartesian",
+      "family": "cg_sense",
+      "objective": "0.5 sum W|PFSx-y|^2 + 0.5 lam ||x||^2, complex Hermitian CG.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "Cartesian or non-Cartesian; solves weighted complex normal equations",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "cgls",
+      "variant": "cartesian",
+      "family": "cgls",
+      "objective": "0.5 sum Q |Ax-y|^2 + 0.5 strength ||Lx||^2; unconstrained",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps",
+        "sampling_mask"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "Native complex 2D Cartesian SENSE",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "cs_tv",
+      "variant": "cartesian",
+      "family": "cs_tv",
+      "objective": "0.5 sum W|PFSx-y|^2 + lam sum ||Dx||_2; complex periodic isotropic TV, ADMM with inner CG.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "Complex 2D/3D weighted SENSE Cartesian/NUFFT; ADMM; periodic isotropic TV or orthogonal analysis Haar-L1",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "cs_tv",
+      "variant": "noncartesian",
+      "family": "cs_tv",
+      "objective": "0.5 sum W|PFSx-y|^2 + lam sum ||Dx||_2; complex periodic isotropic TV, ADMM with inner CG.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "Complex 2D/3D weighted SENSE Cartesian/NUFFT; ADMM; periodic isotropic TV or orthogonal analysis Haar-L1",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "cs_wavelet",
+      "variant": "cartesian",
+      "family": "cs_wavelet",
+      "objective": "0.5 sum W|PFSx-y|^2 + lam ||Haar(x)||_1; complex coefficients, all bands penalized, ADMM with inner CG.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "Complex 2D/3D weighted SENSE Cartesian/NUFFT; ADMM; periodic isotropic TV or orthogonal analysis Haar-L1",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "cs_wavelet",
+      "variant": "noncartesian",
+      "family": "cs_wavelet",
+      "objective": "0.5 sum W|PFSx-y|^2 + lam ||Haar(x)||_1; complex coefficients, all bands penalized, ADMM with inner CG.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "Complex 2D/3D weighted SENSE Cartesian/NUFFT; ADMM; periodic isotropic TV or orthogonal analysis Haar-L1",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "espirit",
+      "variant": "cartesian",
+      "family": "espirit",
+      "objective": "ACS patch SVD and image-domain calibration eigendecomposition; returns one sensitivity map set.",
+      "task_types": [
+        "calibration"
+      ],
+      "outputs": [
+        "sensitivity_maps",
+        "eigenvalues"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "calibration_data"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "2D Cartesian fully sampled ACS; one map set; dense Hermitian eigendecomposition",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "fista",
+      "variant": "cartesian",
+      "family": "fista",
+      "objective": "0.5 sum W |Ax-y|^2 + strength R(x)",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps",
+        "sampling_mask"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "2D Cartesian complex SENSE",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "grappa",
+      "variant": "cartesian",
+      "family": "grappa",
+      "objective": "Local ACS ridge least squares, interpolate only missing k-space; magnitude RSS output.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction",
+        "kspace"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sampling_mask",
+        "calibration_data"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "2D Cartesian multicoil shared binary mask; explicit fully sampled ACS, acquired local neighbors, zero-padded edges, RSS",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale",
+        "Multicoil Cartesian sampling with shared masks; VarNet requires acquired central ACS columns"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "landweber",
+      "variant": "cartesian",
+      "family": "landweber",
+      "objective": "0.5 sum Q |Ax-y|^2 + 0.5 strength ||Lx||^2; unconstrained",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps",
+        "sampling_mask"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "Native complex 2D Cartesian SENSE",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "lsqr",
+      "variant": "cartesian",
+      "family": "lsqr",
+      "objective": "0.5 sum Q |Ax-y|^2 + 0.5 strength ||Lx||^2; unconstrained",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps",
+        "sampling_mask"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "Native complex 2D Cartesian SENSE",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "pdhg",
+      "variant": "cartesian",
+      "family": "pdhg",
+      "objective": "0.5 sum W |Ax-y|^2 + strength R(x)",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sensitivity_maps",
+        "sampling_mask"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "2D Cartesian complex SENSE",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "varnet",
+      "variant": "cartesian",
+      "family": "varnet",
+      "objective": "Checkpoint-defined learned cascades with data consistency; no selectable analytic likelihood.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction",
+        "kspace"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sampling_mask"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "2D Cartesian multicoil; matching architecture and trained checkpoint required",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale",
+        "Multicoil Cartesian sampling with shared masks; VarNet requires acquired central ACS columns"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ],
+      "implemented": true,
+      "deployment_blockers": [
+        "VarNet checkpoint freezing and sandbox staging are not supported by this deployment"
+      ]
+    },
+    {
+      "library_id": "mri",
+      "algorithm_id": "zero_filled",
+      "variant": "cartesian",
+      "family": "zero_filled",
+      "objective": "Centered orthonormal inverse FFT and SENSE combination or magnitude RSS; no optimization objective.",
+      "task_types": [
+        "reconstruction"
+      ],
+      "outputs": [
+        "reconstruction"
+      ],
+      "required_observation_domains": [
+        "kspace"
+      ],
+      "required_inputs": [
+        "kspace",
+        "sampling_mask"
+      ],
+      "model_requirements": [
+        "axes",
+        "sampling",
+        "spatial_shape"
+      ],
+      "runtime_requirements": [
+        "Cartesian 2D/3D; explicit maps for sense combination, optional maps for magnitude RSS",
+        "Centered orthonormal FFT; explicit finite maps retain their supplied scale"
+      ],
+      "supported_devices": [
+        "cpu"
+      ],
+      "implemented": true
+    },
+    {
+      "library_id": "usct",
+      "algorithm_id": "bent_ray_gn",
+      "variant": "eikonal_gn",
+      "family": "eikonal",
+      "description": "Native fast-marching travel-time Gauss-Newton reconstruction.",
+      "required_observation_domains": [
+        "features"
+      ],
+      "runtime_requirements": [
+        "numpy",
+        "scipy"
+      ],
+      "supported_devices": [
+        "cpu"
+      ]
+    },
+    {
+      "library_id": "usct",
+      "algorithm_id": "born",
+      "variant": "full_green_fixed",
+      "family": "ray_born",
+      "description": "Native complex-pressure fixed and nonlinear WKB or Full-Green Born variants.",
+      "required_observation_domains": [
+        "frequency"
+      ],
+      "runtime_requirements": [
+        "numpy",
+        "scipy"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ]
+    },
+    {
+      "library_id": "usct",
+      "algorithm_id": "born",
+      "variant": "full_green_nonlinear",
+      "family": "ray_born",
+      "description": "Native complex-pressure fixed and nonlinear WKB or Full-Green Born variants.",
+      "required_observation_domains": [
+        "frequency"
+      ],
+      "runtime_requirements": [
+        "numpy",
+        "scipy"
+      ],
+      "supported_devices": [
+        "cpu",
+        "cuda"
+      ]
+    },
+    {
+      "library_id": "usct",
+      "algorithm_id": "born",
+      "variant": "wkb_fixed",
+      "family": "ray_born",
+      "description": "Native complex-pressure fixed and nonlinear WKB or Full-Green Born variants.",
+      "required_observation_domains": [
+        "frequency"
+      ],
+      "runtime_requirements": [
+        "numpy",
+        "scipy"
+      ],
+      "supported_devices": [
+        "cpu"
+      ]
+    },
+    {
+      "library_id": "usct",
+      "algorithm_id": "born",
+      "variant": "wkb_nonlinear",
+      "family": "ray_born",
+      "description": "Native complex-pressure fixed and nonlinear WKB or Full-Green Born variants.",
+      "required_observation_domains": [
+        "frequency"
+      ],
+      "runtime_requirements": [
+        "numpy",
+        "scipy"
+      ],
+      "supported_devices": [
+        "cpu"
+      ]
+    },
+    {
+      "library_id": "usct",
+      "algorithm_id": "fwi_wust",
+      "variant": "wust",
+      "family": "full_wave",
+      "description": "2-D frequency-domain sound-speed FWI through the WUST v2 runtime; no attenuation reconstruction.",
+      "required_observation_domains": [
+        "frequency"
+      ],
+      "runtime_requirements": [
+        "MATLAB",
+        "WUST_v2_MATLAB_explicit_CPU_or_CUDA_Block_LU"
+      ],
+      "supported_devices": [
+        "cuda"
+      ]
+    },
+    {
+      "library_id": "usct",
+      "algorithm_id": "straight_cgls",
+      "variant": "cgls",
+      "family": "straight_ray",
+      "description": "Bounded weighted straight-ray least squares with optional regularization/IRLS.",
+      "required_observation_domains": [
+        "features"
+      ],
+      "runtime_requirements": [
+        "numpy",
+        "scipy"
+      ],
+      "supported_devices": [
+        "cpu"
+      ]
+    },
+    {
+      "library_id": "usct",
+      "algorithm_id": "straight_sart",
+      "variant": "sart",
+      "family": "straight_ray",
+      "description": "Ordered-subset algebraic travel-time reconstruction.",
+      "required_observation_domains": [
+        "features"
+      ],
+      "runtime_requirements": [
+        "numpy",
+        "scipy"
+      ],
+      "supported_devices": [
+        "cpu"
+      ]
+    },
+    {
+      "library_id": "usct",
+      "algorithm_id": "straight_sirt",
+      "variant": "sirt",
+      "family": "straight_ray",
+      "description": "Simultaneous algebraic travel-time reconstruction.",
+      "required_observation_domains": [
+        "features"
+      ],
+      "runtime_requirements": [
+        "numpy",
+        "scipy"
+      ],
+      "supported_devices": [
+        "cpu"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+name: Native desktop
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Build platform
+        type: choice
+        default: windows-latest
+        options: [windows-latest, macos-15, ubuntu-22.04, all]
+  push:
+    branches: ['main']
+    tags: ['v*']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON((inputs.target == 'all' || startsWith(github.ref, 'refs/tags/v')) && '["windows-latest","macos-15","ubuntu-22.04"]' || inputs.target == 'macos-15' && '["macos-15"]' || inputs.target == 'ubuntu-22.04' && '["ubuntu-22.04"]' || '["windows-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build frontend from source
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Install desktop test environment
+        run: python -m pip install -e ".[desktop,dev]"
+      - name: Install Linux Qt runtime
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libopengl0 libxkbcommon-x11-0 libxcb-cursor0 libnss3 libasound2
+          python -m pip install -e ".[desktop-linux]"
+      - name: Check portable desktop and payload behavior
+        shell: bash
+        run: |
+          python -m pytest tests/test_desktop.py::test_frontend_types_ignore_windows_file_associations tests/test_desktop.py::test_desktop_has_one_application_entry tests/test_deployment_payload.py tests/test_desktop_ssl_packaging.py tests/test_native_app.py tests/test_native_connection_api.py tests/test_portability.py tests/test_remote.py tests/test_numerics_and_slim_packaging.py -q
+          python -m pytest tests/test_project_sessions.py -k cancel_waiting -q
+          python -m pytest tests/test_memory_lifecycle.py -k 'shipped_source or internal_validation' -q
+          python -m pytest tests/test_scientific_workflows.py -q
+      - name: Build compact native app on host and smoke CLI without a display
+        id: native
+        run: python scripts/build_desktop.py --smoke
+      - name: Check Windows with a non-JavaScript file association
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item 'HKCU:\Software\Classes\.js' -Force | Out-Null
+          New-ItemProperty 'HKCU:\Software\Classes\.js' -Name 'Content Type' -Value 'text/plain' -PropertyType String -Force | Out-Null
+          python -c "import mimetypes; assert mimetypes.guess_type('app.js')[0] == 'text/plain'"
+      - name: Check Windows rendered window
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $support = Join-Path $env:RUNNER_TEMP 'cira-window'
+          $receipt = Join-Path $env:GITHUB_WORKSPACE 'dist/windows-window.json'
+          $process = Start-Process -FilePath '.\dist\CIRA\CIRA.exe' -ArgumentList @('--support-dir', $support, '--no-worker', '--smoke-test', $receipt) -PassThru
+          if (-not $process.WaitForExit(240000)) { $process.Kill(); throw 'Window startup timed out' }
+          if ($process.ExitCode -ne 0) { throw "Desktop exited with $($process.ExitCode)" }
+          $result = Get-Content $receipt -Raw | ConvertFrom-Json
+          if (-not $result.ok) { throw 'Rendered window check failed' }
+          Get-Content $receipt
+      - name: Create Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $version = python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
+          $brand = (Get-Content -Raw -Encoding utf8 src/cira/resources/brand.json | ConvertFrom-Json).displayName
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" "/DAppDisplayName=$brand" scripts/windows-installer.iss
+          if ($LASTEXITCODE) { throw 'Installer build failed' }
+      - name: Check Windows upgrade and retained workspace
+        if: runner.os == 'Windows'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/check_windows_upgrade.py
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.native.outcome == 'success'
+        with:
+          name: CIRA-${{ runner.os }}-${{ runner.arch }}
+          path: |
+            dist/*-Setup.exe
+            dist/CIRA-*-*.zip
+            dist/CIRA-*-*.dmg
+            dist/CIRA-*-*.tar.gz
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: always() && runner.os == 'Windows'
+        with:
+          name: Windows-startup-check
+          path: dist/windows-*.json
+          if-no-files-found: ignore

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cira"
+version = "1.0.0"
+description = "CIRA: Computational Imaging Research Agent harness and research workbench"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.12,<3", "mcp==1.30.0", "PyYAML>=6,<7",
+  "numpy>=1.26,<3", "matplotlib>=3.8,<4", "psutil>=6,<8",
+  "h5py>=3.8",
+  "httpx[socks,http2]>=0.27,<1", "jsonschema>=4,<5", "starlette>=0.40,<2", "uvicorn>=0.30,<1",
+  "portalocker>=3,<4", "paramiko>=3.5,<5", "packaging>=24",
+  "pypdf>=5,<7", "openpyxl>=3.1,<4", "Pillow>=10,<13",
+]
+
+[project.optional-dependencies]
+search = ["optuna>=4,<5"]
+backends = ["torch>=2"]
+dev = ["pytest>=8"]
+desktop = ["pywebview>=6,<7"]
+desktop-linux = ["pywebview[pyside6]>=6,<7", "PySide6>=6.7,<7", "QtPy>=2.4,<3"]
+desktop-build = ["pywebview>=6,<7", "pyinstaller>=6.22,<7"]
+
+[project.urls]
+Homepage = "https://lucian-dw.github.io/cira/"
+Repository = "https://github.com/lucian-dw/cira"
+
+[project.scripts]
+cira = "cira.cli:main"
+cira-desktop = "cira.native_app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+cira = ["web/*", "web/app/**/*", "resources/*", "resources/prompts/*", "resources/prompts/assembled/*", "resources/win_compat/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

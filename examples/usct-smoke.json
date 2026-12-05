@@ -1,0 +1,28 @@
+{
+  "study_id": "usct-smoke",
+  "objective": "One tiny real USCT numerical smoke run on Linux CPU, no production GPU claim",
+  "backend": "usct",
+  "algorithm": "straight_cgls",
+  "case_id": "usct-smoke",
+  "evaluation": {
+    "protocol_id": "usct-smoke-v1",
+    "partition": "smoke",
+    "metric": "image.rmse",
+    "units": "m/s"
+  },
+  "policy": {
+    "parameters": {
+      "regularization_lambda": {
+        "kind": "float",
+        "low": 0,
+        "high": 0.1,
+        "permission": "advanced"
+      }
+    },
+    "max_runs": 1,
+    "total_seconds": 60,
+    "per_run_seconds": 60,
+    "approved_by": "user authorized tiny A100 development smoke"
+  },
+  "run_seconds": 60
+}

@@ -1,0 +1,45 @@
+* text=auto eol=lf
+
+# POSIX shell scripts and macOS command launchers must always stay LF
+*.sh text eol=lf
+*.command text eol=lf
+
+# Source code, stylesheets, data schemas, and documentation
+*.py text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.cff text eol=lf
+*.txt text eol=lf
+
+# Windows batch, PowerShell, and Inno Setup scripts require CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.iss text eol=crlf
+
+# Binary assets must never undergo newline conversion
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.icns binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary
+*.zip binary
+*.npz binary
+*.npy binary
+*.h5 binary
+*.mat binary

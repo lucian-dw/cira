@@ -1,0 +1,12 @@
+{
+  "workspace": "workspace",
+  "data_root": "data",
+  "knowledge_root": "knowledge",
+  "backend_roots": {},
+  "cases": {},
+  "execution": "development",
+  "max_concurrent": 1,
+  "provider": "deepseek-official",
+  "model": "deepseek-flash",
+  "api_enabled": false
+}

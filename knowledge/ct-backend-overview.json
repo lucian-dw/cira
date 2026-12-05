@@ -1,0 +1,24 @@
+{
+  "card_id": "ct-backend-overview",
+  "topic": "CT 方法目录、数据与独立评价",
+  "conditions": {
+    "modality": "ct"
+  },
+  "action": "通过 list_scientific_capabilities 与 describe_catalog_algorithm 查询当前版本方法和就绪状态，读取原生参数与几何契约后建立工作流草稿。",
+  "observation": "固定版本包含解析重建、代数迭代、统计迭代、正则化与约束优化方法；3D FDK 另需对应 CUDA 环境。",
+  "interpretation": "目录说明方法；环境回执决定可运行性。单次图像指标不能代表所有数据上的方法排名。",
+  "hypothesis": "在同一公开观测与评价协议下比较低成本基线，有助于区分配置与方法差异。",
+  "evidence": [
+    "https://github.com/apricity093/agent_CT/blob/44a66943eb8a4f05e2ab659c1328287cc5e0303f/README.md"
+  ],
+  "status": "candidate",
+  "references": [
+    {
+      "kind": "source",
+      "id": "https://github.com/apricity093/agent_CT/blob/44a66943eb8a4f05e2ab659c1328287cc5e0303f/README.md",
+      "version": "44a66943eb8a4f05e2ab659c1328287cc5e0303f",
+      "source_url": "https://github.com/apricity093/agent_CT/blob/44a66943eb8a4f05e2ab659c1328287cc5e0303f/README.md",
+      "local_path": "sources/agent-ct/44a66943eb8a4f05e2ab659c1328287cc5e0303f/README.md"
+    }
+  ]
+}

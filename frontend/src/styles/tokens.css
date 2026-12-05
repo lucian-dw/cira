@@ -1,0 +1,163 @@
+/* Quiet Precision — declarative Design Tokens for CIRA.
+ * Light palette: pure white ground (#ffffff), soft sage-gray sidebar (#f5f8f6),
+ * forest-green accent (#17694c / #e8f2ec), deep ink (#1e2723).
+ * Dark palette: deep forest-black surfaces (#101613 / #141c17 / #18211c),
+ * soft mint accent (#9ad4b4 / #223d2d).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 1. Surfaces & ink */
+  --ground: #ffffff;
+  --sidebar: #f5f8f6;
+  --surface: #ffffff;
+  --surface-subtle: #f3f8f5;
+  --hover: #edf1eb;
+  --selected: #e4efe7;
+  --user-bubble: #eef2ec;
+  --user-border: #dce6dc;
+
+  --ink: #1e2723;
+  --muted: #626c65;
+  --subtle: #69736b;
+  --line: #dee4dd;
+  --control-line: #83968a;
+
+  /* 2. Brand accent & semantic status */
+  --accent: #17694c;
+  --accent-hover: #13583f;
+  --accent-soft: #e8f2ec;
+  --accent-border: color-mix(in srgb, var(--accent) 32%, var(--line));
+  --accent-ring: color-mix(in srgb, var(--accent) 18%, transparent);
+  --on-accent: #ffffff;
+
+  /* Brand logo semantic tokens (exact light spec, high-contrast dark adaptation) */
+  --cira-logo-ink: #17694c;
+  --cira-logo-bracket: #12523b;
+  --cira-logo-accent: #3ea87a;
+  --cira-logo-cell-bg: #f7fbf9;
+  --cira-logo-cell-hi: #d4e4dc;
+
+  --danger: #aa3344;
+  --danger-soft: #fff0f2;
+  --danger-border: color-mix(in srgb, var(--danger) 30%, var(--line));
+  --on-danger: #ffffff;
+
+  --warning: #8b4d0c;
+  --warning-soft: #fff5e5;
+  --warning-border: color-mix(in srgb, var(--warning) 32%, var(--line));
+  --on-warning: #ffffff;
+
+  /* 3. Overlays & shimmer */
+  --scrim: rgb(15 28 21 / 22%);
+  --backdrop: rgb(15 28 21 / 25%);
+  --viewer-backdrop: rgb(18 37 29 / 80%);
+  --shimmer-base: #58635c;
+  --shimmer-peak: #85948a;
+  --shimmer-mid: var(--shimmer-peak);
+
+  /* 4. Typography scale */
+  --font-sans: "Inter", "Noto Sans", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --mono: var(--font-mono);
+
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-prose: 15.5px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+
+  /* 5. Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* 6. Radii scale */
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius-control: 9px;
+  --radius-card: 12px;
+  --radius-sheet: 16px;
+  --radius-pill: 999px;
+
+  /* 7. Subtle elevation shadows */
+  --shadow-control: 0 1px 2px rgb(20 34 26 / 4%);
+  --shadow-card: 0 2px 8px rgb(20 34 26 / 4%);
+  --shadow-popover: 0 10px 28px rgb(16 32 24 / 11%);
+  --shadow-dialog: 0 20px 56px rgb(13 23 19 / 16%);
+
+  /* 8. Motion curves & durations (3 curves, UI interactions <= 300ms) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --dur-press: 140ms;
+  --dur-fast: 160ms;
+  --dur-ui: 220ms;
+  --dur-drawer: 260ms;
+
+  /* 9. Reading & layout measure tokens */
+  --measure-feed: 800px;
+  --measure-prose: 72ch;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ground: #101613;
+  --sidebar: #141c17;
+  --surface: #18211c;
+  --surface-subtle: #1c2720;
+  --hover: #243129;
+  --selected: #294634;
+  --user-bubble: #202e24;
+  --user-border: #354a3c;
+
+  --ink: #edf3ee;
+  --muted: #a8b4ad;
+  --subtle: #94a39a;
+  --line: #334239;
+  --control-line: #607367;
+
+  --accent: #9ad4b4;
+  --accent-hover: #aee0c4;
+  --accent-soft: #223d2d;
+  --accent-border: color-mix(in srgb, var(--accent) 34%, var(--line));
+  --accent-ring: color-mix(in srgb, var(--accent) 22%, transparent);
+  --on-accent: #0f2419;
+
+  --cira-logo-ink: #9ad4b4;
+  --cira-logo-bracket: #5ec492;
+  --cira-logo-accent: #3ea87a;
+  --cira-logo-cell-bg: #16231c;
+  --cira-logo-cell-hi: #284535;
+
+  --danger: #ffa5ae;
+  --danger-soft: #3c2328;
+  --danger-border: color-mix(in srgb, var(--danger) 32%, var(--line));
+  --on-danger: #240c10;
+
+  --warning: #f0bc70;
+  --warning-soft: #392e1f;
+  --warning-border: color-mix(in srgb, var(--warning) 36%, var(--line));
+  --on-warning: #241807;
+
+  --scrim: rgb(0 0 0 / 48%);
+  --backdrop: rgb(0 0 0 / 52%);
+  --viewer-backdrop: rgb(8 14 11 / 86%);
+  --shimmer-base: #9aa8a0;
+  --shimmer-peak: #dce8e0;
+  --shimmer-mid: var(--shimmer-peak);
+
+  --shadow-control: 0 1px 2px rgb(0 0 0 / 24%);
+  --shadow-card: 0 2px 10px rgb(0 0 0 / 28%);
+  --shadow-popover: 0 12px 32px rgb(0 0 0 / 42%);
+  --shadow-dialog: 0 24px 64px rgb(0 0 0 / 56%);
+}

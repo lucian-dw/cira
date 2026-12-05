@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0",
+  "domains": [
+    { "id": "usct", "label": "USCT · 超声 CT" },
+    { "id": "ct", "label": "CT · X 射线断层" },
+    { "id": "mri", "label": "MRI · 磁共振成像" },
+    { "id": "deconvolution", "label": "反卷积 · 图像复原" },
+    { "id": "fttt", "label": "FTTT · 首达走时层析" },
+    { "id": "eit", "label": "EIT · 电阻抗层析" }
+  ],
+  "datasets": [
+    {
+      "id": "nbpslice2d",
+      "name": "NBPSlice2D",
+      "full_name": "2D Acoustic Numerical Breast Phantoms and USCT Measurement Data",
+      "domain": "usct",
+      "data_role": "mixed",
+      "data_role_label": "参考模体 + 模拟测量",
+      "access_mode": "open_download",
+      "access_label": "公开下载",
+      "summary": "基于 VICTRE 构建的二维乳腺声学模体基准，常用于超声 CT 走时与全波形反演评测。",
+      "highlights": [
+        { "label": "规模", "emphasis": "1,089 张二维声学切片", "detail": "含 52 张配套模拟测量子集" },
+        { "label": "格式", "emphasis": "HDF5 .mat", "detail": "含声速 sos / 密度 den / 衰减 att" },
+        { "label": "分类", "emphasis": "4 类 ACR BI-RADS 乳腺密度", "detail": "Type A–D" }
+      ],
+      "scale": "1,089 张二维声学模体切片（含 52 张配套模拟 USCT 测量基准子集）",
+      "format": "HDF5 .mat（含 sos / den / att 与乳腺类别字段）",
+      "taxonomy": [
+        {
+          "label": "乳腺密度分类（ACR BI-RADS）",
+          "values": [
+            "Type A · 脂肪型",
+            "Type B · 散在纤维腺体型",
+            "Type C · 不均匀致密型",
+            "Type D · 极度致密型"
+          ]
+        }
+      ],
+      "mount_guide": "下载单个 .mat 或 .zip 后，在实验配置卡选择「NBPSlice2D」上传或登记路径；内置 reader 自动应用像素间距、裁剪与环阵约定，可直接生成走时或 k-Wave 波形观测。",
+      "license": "Harvard Dataverse 公开科研数据（Li, Villa, Park & Anastasio, IEEE TUFFC 2021）",
+      "links": [
+        {
+          "label": "Harvard Dataverse",
+          "url": "https://doi.org/10.7910/DVN/CUFVKE"
+        },
+        {
+          "label": "USCT BenchLab 算法库",
+          "url": "https://github.com/lucian-dw/usct-benchlab"
+        }
+      ]
+    },
+    {
+      "id": "openbreastus",
+      "name": "OpenBreastUS",
+      "full_name": "OpenBreastUS: Benchmarking Neural Operators for Wave Imaging Using Breast Ultrasound Computed Tomography",
+      "domain": "usct",
+      "data_role": "mixed",
+      "data_role_label": "参考模体 + 频域波场",
+      "access_mode": "open_download",
+      "access_label": "公开下载",
+      "summary": "面向乳腺超声 CT 波场正演与反演的大规模开源基准，提供解剖真实声速图与多频散射波场。",
+      "highlights": [
+        { "label": "规模", "emphasis": "8,000 个乳腺模体 · 300–650 kHz", "detail": "逾 1,638 万组频域波场" },
+        { "label": "格式", "emphasis": ".mat / HDF5", "detail": "组织声速 organ_speed 与环形阵波场" },
+        { "label": "分类", "emphasis": "4 类乳腺组织密度", "detail": "FIB / HET / FAT / EXD" }
+      ],
+      "scale": "8,000 个乳腺模体 · 逾 1,638 万组 300–650 kHz（步长 50 kHz）频域波场（按类别分包）",
+      "format": ".mat / HDF5（含 organ_speed 声速分布与频域波场）",
+      "taxonomy": [
+        {
+          "label": "四类乳腺组织密度",
+          "values": [
+            "FIB · 纤维腺体型（3,000）",
+            "HET · 不均匀致密型（2,000）",
+            "FAT · 脂肪型（2,000）",
+            "EXD · 极度致密型（1,000）"
+          ]
+        }
+      ],
+      "mount_guide": "建议优先从 Hugging Face 获取声速测试集或单频波场样本；在实验卡按「OpenBreastUS」或「数值声速图」挂载文件/目录，确认变量名、切片轴与像素间距即可。",
+      "license": "Hugging Face 公开学术基准（PKU / Tsinghua / CAS / KAUST，遵循仓库许可与引用条款）",
+      "links": [
+        {
+          "label": "Hugging Face",
+          "url": "https://huggingface.co/datasets/OpenBreastUS/breast"
+        },
+        {
+          "label": "USCT BenchLab 算法库",
+          "url": "https://github.com/lucian-dw/usct-benchlab"
+        }
+      ]
+    },
+    {
+      "id": "lodopab-ct",
+      "name": "LoDoPaB-CT",
+      "full_name": "Low-Dose Parallel Beam Computed Tomography Dataset",
+      "domain": "ct",
+      "data_role": "simulated_observation",
+      "data_role_label": "模拟低剂量观测",
+      "access_mode": "open_download",
+      "access_label": "公开下载",
+      "summary": "基于 LIDC/IDRI 胸部 CT 构建的低剂量平行束重建基准，配对模拟低光子投影与高剂量参考图。",
+      "highlights": [
+        { "label": "规模", "emphasis": "40,000+ 张 362×362 切片", "detail": "约 800 例患者 · 全集约 55 GB" },
+        { "label": "格式", "emphasis": "压缩 HDF5", "detail": "平行束 sinogram 与配对参考图" },
+        { "label": "划分", "emphasis": "Train / Validation / Test", "detail": "支持按分包单独下载" }
+      ],
+      "scale": "逾 40,000 张 362 × 362 胸部 CT 切片（约 800 例患者），全集约 55 GB（按划分分包）",
+      "format": "压缩 HDF5（低剂量平行束 sinogram 观测 + 高剂量参考图像）",
+      "taxonomy": [
+        {
+          "label": "官方划分与几何",
+          "values": ["Train 训练集", "Validation 验证集", "Test 测试集", "2D Parallel-Beam 平行束"]
+        }
+      ],
+      "mount_guide": "建议按需先下载 test 或 validation 单个分包；用 imaging-lab 脚本整理为标准 CT 目录（catalog.json + case.json + arrays.h5）后，以「ct_case」挂载。",
+      "license": "ODC-By v1.0（University of Bremen, Open Data Commons Attribution）",
+      "links": [
+        {
+          "label": "Zenodo 下载页",
+          "url": "https://zenodo.org/records/3384092"
+        },
+        {
+          "label": "imaging-lab 算法库",
+          "url": "https://github.com/apricity093/imaging-lab"
+        }
+      ]
+    },
+    {
+      "id": "mayo-ldct-aapm",
+      "name": "Mayo LDCT / AAPM",
+      "full_name": "Low Dose CT Image and Projection Data (LDCT-and-Projection-data)",
+      "domain": "ct",
+      "data_role": "measured_observation",
+      "data_role_label": "临床原始投影 + 模拟低剂量",
+      "access_mode": "open_download",
+      "access_label": "公开下载",
+      "summary": "梅奥诊所与 AAPM 发布的真实临床低剂量 CT 原始投影库，含全剂量与模拟低剂量配对数据。",
+      "highlights": [
+        { "label": "规模", "emphasis": "299 例临床患者检查", "detail": "Siemens / GE · 全集超 1 TB，可分部位获取" },
+        { "label": "格式", "emphasis": "DICOM-CT-PD", "detail": "开放厂商无关原始投影与标准 DICOM" },
+        { "label": "部位", "emphasis": "头部 / 胸部 / 腹部", "detail": "含 2016 AAPM 挑战赛扩展数据" }
+      ],
+      "scale": "299 例临床患者检查（Siemens / GE），全集投影超 1 TB，可通过 TCIA NBIA 按部位按需下载",
+      "format": "开放厂商无关原始投影格式 DICOM-CT-PD 与标准 DICOM 图像",
+      "taxonomy": [
+        {
+          "label": "临床解剖部位",
+          "values": [
+            "Head · 头部非增强扫描",
+            "Chest · 胸部肺结节低剂量筛查",
+            "Abdomen · 腹部增强（含 AAPM 挑战赛扩展）"
+          ]
+        }
+      ],
+      "mount_guide": "使用官方 DICOM-CT-PD 字典与读取工具解析扇束/锥束几何与线积分投影，转换为 imaging-lab 标准 ct_case 目录后挂载。",
+      "license": "TCIA 开放学术数据使用条款（DOI: 10.7937/9npb-2637）",
+      "links": [
+        {
+          "label": "TCIA 数据页",
+          "url": "https://doi.org/10.7937/9npb-2637"
+        },
+        {
+          "label": "TCIA 数据门户",
+          "url": "https://www.cancerimagingarchive.net/"
+        }
+      ]
+    },
+    {
+      "id": "fastmri",
+      "name": "fastMRI",
+      "full_name": "NYU Langone Health & Meta AI fastMRI Open Dataset",
+      "domain": "mri",
+      "data_role": "measured_observation",
+      "data_role_label": "实测原始 k-space 观测",
+      "access_mode": "request_access",
+      "access_label": "需官网申请",
+      "summary": "NYU 与 Meta AI 联合发布的去标识化 MRI 原始 k-space 基准，广泛用于并行成像与欠采样重建。",
+      "highlights": [
+        { "label": "规模", "emphasis": "1,500+ 膝关节 · 6,970 脑部", "detail": "1.5T / 3T 全采样原始 k-space" },
+        { "label": "格式", "emphasis": "HDF5", "detail": "多线圈复数 k-space 与参考重建" },
+        { "label": "分类", "emphasis": "Knee / Brain / Prostate / Breast", "detail": "涵盖 T1 / T2 / FLAIR / PD" }
+      ],
+      "scale": "逾 1,500 例膝关节 k-space、6,970 例脑部 k-space（1.5T / 3T），另含前列腺、乳腺扩展集与逾万例 DICOM",
+      "format": "HDF5（多线圈原始复数 k-space 观测与参考重建）",
+      "taxonomy": [
+        {
+          "label": "解剖部位与常见对比度",
+          "values": ["Knee 膝关节 (PD/PDFS)", "Brain 脑部 (T1/T2/FLAIR)", "Prostate 前列腺", "Breast 乳腺"]
+        }
+      ],
+      "mount_guide": "在 NYU 官网申请获批并下载单个 HDF5 后，提取复数 kspace、sampling_mask（及可选 sensitivity_maps）存为 .npy/.npz，配 MRI 请求 JSON/YAML 以「mri_case」登记。",
+      "license": "NYU fastMRI Data Sharing Agreement（限科研与教学内部使用，禁止再分发）",
+      "links": [
+        {
+          "label": "NYU 官网申请",
+          "url": "https://fastmri.med.nyu.edu/"
+        },
+        {
+          "label": "fastMRI 项目主页",
+          "url": "https://fastmri.org/"
+        },
+        {
+          "label": "GitHub 代码库",
+          "url": "https://github.com/facebookresearch/fastMRI"
+        }
+      ]
+    },
+    {
+      "id": "anger-deconvolution",
+      "name": "Anger et al. Deconvolution",
+      "full_name": "Modeling Realistic Degradations in Non-Blind Deconvolution Benchmark",
+      "domain": "deconvolution",
+      "data_role": "simulated_observation",
+      "data_role_label": "退化观测 + 已知 PSF",
+      "access_mode": "open_download",
+      "access_label": "公开下载",
+      "summary": "IEEE ICIP 2018 真实相机管线退化非盲反卷积基准，用于评测非线性退化与噪声下的复原鲁棒性。",
+      "highlights": [
+        { "label": "规模", "emphasis": "轻量自然图像基准集", "detail": "配对清晰参考图、模糊核 PSF 与退化图" },
+        { "label": "格式", "emphasis": "图像 + 模糊核数组", "detail": "附带退化仿真与评测脚本" },
+        { "label": "退化", "emphasis": "运动模糊 · 泊松噪声 · 像素饱和", "detail": "含 Gamma 与量化非线性" }
+      ],
+      "scale": "轻量级精选自然图像集合，配对清晰参考图、真实运动模糊核（PSF）与多退化条件观测图",
+      "format": "自然图像文件 + 模糊核数组（仓库附带退化仿真与评测脚本）",
+      "taxonomy": [
+        {
+          "label": "涵盖退化机制",
+          "values": ["运动模糊核 PSF", "泊松 / 传感器噪声", "高光像素饱和", "Gamma 非线性与量化"]
+        }
+      ],
+      "mount_guide": "将退化观测图与模糊核 psf 导出为 .npy/.npz，编写含 boundary、noise_model 与 psf_origin 的请求 JSON/YAML，以「deconvolution_case」挂载。",
+      "license": "公开学术研究基准（Anger, Delbracio & Facciolo, IEEE ICIP 2018）",
+      "links": [
+        {
+          "label": "官方项目页",
+          "url": "https://kidanger.github.io/degradations-deconvolution/"
+        },
+        {
+          "label": "GitHub 仓库",
+          "url": "https://github.com/kidanger/degradations-deconvolution"
+        }
+      ]
+    },
+    {
+      "id": "fttt-ring-benchmark",
+      "name": "FTTT 环阵走时基准",
+      "full_name": "Ring-Array Eikonal First-Arrival Travel-Time Benchmark (examples/fttt-ring.py)",
+      "domain": "fttt",
+      "data_role": "simulated_observation",
+      "data_role_label": "数值基准观测",
+      "access_mode": "builtin_script",
+      "access_label": "仓库内置",
+      "summary": "仓库自带的程函方程首达走时数值算例，适合离线快速验证 FTTT 声速层析重建链路。",
+      "highlights": [
+        { "label": "规模", "emphasis": "16×16 网格 · 12 阵元环阵", "detail": "半径 6.8 mm · 低速夹杂物 1440 m/s" },
+        { "label": "格式", "emphasis": "标准 FTTTCase HDF5", "detail": "含 tof_s / valid_mask 与参考声速" },
+        { "label": "生成", "emphasis": "examples/fttt-ring.py", "detail": "本地一键生成，零网络依赖" }
+      ],
+      "scale": "16 × 16 网格 · 12 阵元环形阵列（半径 6.8 mm）· 含低速椭球夹杂物（1440 m/s，背景水 1500 m/s）",
+      "format": "标准 FTTTCase HDF5（含 tof_s、valid_mask、tx_pos_m / rx_pos_m 与参考声速）",
+      "taxonomy": [
+        {
+          "label": "用途定位",
+          "values": ["数值验证基准", "单低速夹杂物环阵"]
+        }
+      ],
+      "mount_guide": "在已安装 ftttbench 的环境中执行 python examples/fttt-ring.py ring12.h5 即可生成，随后以「fttt_case」挂载。",
+      "license": "随本工作台与 FTTT BenchLab 仓库开源提供",
+      "links": [
+        {
+          "label": "FTTT BenchLab",
+          "url": "https://github.com/zoe5xy/fttt-benchlab"
+        }
+      ]
+    },
+    {
+      "id": "kit4-eit",
+      "name": "KIT4 2D EIT Archive",
+      "full_name": "Open 2D Electrical Impedance Tomography Data Archive (KIT4)",
+      "domain": "eit",
+      "data_role": "measured_observation",
+      "data_role_label": "实测水槽电极电压观测",
+      "access_mode": "open_download",
+      "access_label": "公开下载",
+      "summary": "东芬兰大学与 FIPS 基于 KIT4 系统采集的经典 2D 水槽 EIT 实测档案，附靶标实拍参考图。",
+      "highlights": [
+        { "label": "规模", "emphasis": "多组 2D 圆形水槽实测数据", "detail": "含空槽参考与导电/绝缘混合靶标" },
+        { "label": "格式", "emphasis": "原始 .mat → eit_case NPZ/H5", "detail": "经 EIT BenchLab 适配挂载" },
+        { "label": "场景", "emphasis": "全边界电极实测反演", "detail": "经典 CEM / D-bar 验证基准" }
+      ],
+      "scale": "多组 2D 圆形水槽实测数据（含空水槽参考测量及多种导电/绝缘夹杂物构型）",
+      "format": "原始 .mat 与 MATLAB 加载脚本（经 EIT BenchLab 适配为 eit_case .npz/.h5）",
+      "taxonomy": [
+        {
+          "label": "实测靶标构型",
+          "values": ["单一夹杂物", "多靶标组合", "导电与绝缘混合构型", "空槽参考测量"]
+        }
+      ],
+      "mount_guide": "通过 EIT BenchLab 脚本或样例整理为包含有限元网格、电极激励与边界电压的标准 eit_case（.npz / .h5）后，即可直接挂载进入 CEM 电压反演。",
+      "license": "FIPS / Zenodo 开放科研数据档案（Hauptmann et al., arXiv:1704.01178）",
+      "links": [
+        {
+          "label": "Zenodo 档案",
+          "url": "https://doi.org/10.5281/zenodo.1203914"
+        },
+        {
+          "label": "arXiv 论文说明",
+          "url": "https://arxiv.org/abs/1704.01178"
+        },
+        {
+          "label": "EIT BenchLab 算法库",
+          "url": "https://github.com/zoe5xy/eit-banchlab"
+        }
+      ]
+    },
+    {
+      "id": "ktc-2023",
+      "name": "KTC 2023",
+      "full_name": "Kuopio Tomography Challenge 2023 Open EIT Dataset",
+      "domain": "eit",
+      "data_role": "measured_observation",
+      "data_role_label": "实测有限边界观测",
+      "access_mode": "open_download",
+      "access_label": "公开下载",
+      "summary": "2023 库奥皮奥层析挑战赛官方实测集，重点评测缺失部分边界电极条件下的 2D EIT 重建。",
+      "highlights": [
+        { "label": "规模", "emphasis": "7 档难度训练集与评估集", "detail": "基于 KIT4 水槽系统实测采集" },
+        { "label": "格式", "emphasis": "MATLAB .mat", "detail": "电极激励、边界电压与参考分割" },
+        { "label": "分级", "emphasis": "Level 1–7 递增缺失电极", "detail": "覆盖轻度到极度有限角观测" }
+      ],
+      "scale": "覆盖 7 个难度等级的训练与评估实测水槽测量集（含参考分割与电流/电压矩阵）",
+      "format": "MATLAB .mat（电极激励模式、边界电压测量与参考掩码）",
+      "taxonomy": [
+        {
+          "label": "难度分级（电极缺失比例递增）",
+          "values": ["Level 1–2 · 完整或轻度缺失", "Level 3–5 · 中度有限角观测", "Level 6–7 · 极度稀疏边界观测"]
+        }
+      ],
+      "mount_guide": "从 Zenodo 获取目标难度等级的 .mat 数据后，借助官方脚本与 EIT BenchLab 网格封装为标准 eit_case（.npz / .h5）挂载对照。",
+      "license": "Zenodo 开放科研数据（FIPS / UEF, DOI: 10.5281/zenodo.10986692）",
+      "links": [
+        {
+          "label": "Zenodo 挑战赛页",
+          "url": "https://zenodo.org/records/10986692"
+        },
+        {
+          "label": "EIT BenchLab 算法库",
+          "url": "https://github.com/zoe5xy/eit-banchlab"
+        }
+      ]
+    }
+  ]
+}

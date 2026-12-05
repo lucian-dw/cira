@@ -1,0 +1,63 @@
+{
+  "libraries": {
+    "usct": {
+      "repository_url": "https://github.com/lucian-dw/usct-benchlab.git",
+      "revision": "bb1e326a2d6ba7c9695236538f59f7e0a165f6c0",
+      "adapter_id": "benchlab-v1",
+      "python_min": "3.12",
+      "profiles": [
+        "base",
+        "cuda11",
+        "cuda12"
+      ],
+      "wust_recipe": {
+        "repository_url": "https://github.com/lucian-dw/WaveformInversionUST.git",
+        "revision": "2cabe0eac1db38d14c981010bfd9251140ee8307"
+      }
+    },
+    "ct": {
+      "repository_url": "https://github.com/apricity093/imaging-lab.git",
+      "revision": "5a0f353527127916d2540b31717c1fd0c542e06a",
+      "adapter_id": "imaging-lab-v2",
+      "python_min": "3.12",
+      "profiles": [
+        "base",
+        "diffusion",
+        "nasn"
+      ],
+      "display_name": "imaging-lab",
+      "domains": [
+        "ct",
+        "mri",
+        "deconvolution"
+      ]
+    },
+    "fttt": {
+      "repository_url": "https://github.com/zoe5xy/fttt-benchlab.git",
+      "revision": "e61f61d02a5f5e89b239119afd8c927418a26f7f",
+      "adapter_id": "fttt-benchlab-v1",
+      "python_min": "3.12",
+      "profiles": [
+        "neural",
+        "base"
+      ],
+      "display_name": "FTTT BenchLab",
+      "domains": [
+        "fttt"
+      ]
+    },
+    "eit": {
+      "repository_url": "https://github.com/zoe5xy/eit-banchlab.git",
+      "revision": "eba33e3508b45843bb25c3f7fb27e1dd54a25762",
+      "adapter_id": "eit-benchlab-v1",
+      "python_min": "3.10",
+      "profiles": [
+        "base"
+      ],
+      "display_name": "EIT BenchLab",
+      "domains": [
+        "eit"
+      ]
+    }
+  }
+}

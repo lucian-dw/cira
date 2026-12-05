@@ -1,0 +1,38 @@
+{
+  "card_id": "usct-stopping",
+  "topic": "预算停止与数值收敛需分别报告",
+  "conditions": {
+    "modality": "usct",
+    "observation_domain": "travel_time",
+    "physics_model": "straight_ray_tomography",
+    "version": "71d763812811e144ad09575c582493466bc2012c",
+    "symptom": "budget_stop",
+    "case_id": "*",
+    "physics_variant": "*",
+    "protocol_id": "*",
+    "partition": "*",
+    "algorithm": "straight_cgls",
+    "units": "m/s",
+    "observation_units": "s"
+  },
+  "action": "先读取原生 stopping 记录；固定离散目标，再考虑低成本单变量诊断。",
+  "observation": "上游 64/128 阵元研究记录了时间或迭代预算停止；部分选中 checkpoint 早于最后一次迭代。",
+  "interpretation": "作业正常完成不能单独证明求解器收敛或物理模型有效。 本卡保守限定于直线声速 CGLS；协议通配只适用于区分预算停止与收敛，不能据此跨协议比较数值。",
+  "hypothesis": "固定观测与目标后，独立参考解可帮助区分求解误差与模型误差。",
+  "evidence": [
+    "https://github.com/lucian-dw/usct-benchlab/blob/71d763812811e144ad09575c582493466bc2012c/docs/validation/2026-09-10_augmented_least_squares_CN.md"
+  ],
+  "counterexamples": [
+    "该文档不证明增加迭代总能改善重建。"
+  ],
+  "status": "candidate",
+  "references": [
+    {
+      "kind": "source",
+      "id": "https://github.com/lucian-dw/usct-benchlab/blob/71d763812811e144ad09575c582493466bc2012c/docs/validation/2026-09-10_augmented_least_squares_CN.md",
+      "source_url": "https://github.com/lucian-dw/usct-benchlab/blob/71d763812811e144ad09575c582493466bc2012c/docs/validation/2026-09-10_augmented_least_squares_CN.md",
+      "version": "71d763812811e144ad09575c582493466bc2012c",
+      "local_path": "sources/usct-benchlab/71d763812811e144ad09575c582493466bc2012c/docs/validation/2026-09-10_augmented_least_squares_CN.md"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "card_id": "usct-observation-scale",
+  "topic": "先检查观测定义与空间尺度，再解释纹理恢复",
+  "conditions": {
+    "modality": "usct",
+    "observation_domain": "travel_time",
+    "physics_model": "eikonal",
+    "version": "71d763812811e144ad09575c582493466bc2012c",
+    "symptom": "model_mismatch",
+    "case_id": "*",
+    "physics_variant": "*",
+    "protocol_id": "*",
+    "partition": "*",
+    "algorithm": "bent_ray_gn",
+    "units": "m/s",
+    "observation_units": "s"
+  },
+  "action": "固定拾取器与评价划分，核对单位、采样时刻和观测定义；使用独立标定对照。",
+  "observation": "上游标定文档中，宽 Gaussian 的时延与几何模型较接近，缩小扰动空间尺度后差异增大。",
+  "interpretation": "均匀介质标定通过，不代表复杂介质的波形峰值等于几何最早到时。 本卡限定于 Eikonal 到时声速反演；协议通配只用于提醒核对观测定义，不断言所有协议具有相同误差。",
+  "hypothesis": "观测泛函与前向模型不匹配可能限制小尺度纹理恢复，需单独检验。",
+  "evidence": [
+    "https://github.com/lucian-dw/usct-benchlab/blob/71d763812811e144ad09575c582493466bc2012c/docs/validation/2026-09-09_calibration_and_model_matching_CN.md"
+  ],
+  "counterexamples": [
+    "上游低频 D 案例中，二阶离散没有保证每个粗网格结果更好。"
+  ],
+  "status": "candidate",
+  "references": [
+    {
+      "kind": "source",
+      "id": "https://github.com/lucian-dw/usct-benchlab/blob/71d763812811e144ad09575c582493466bc2012c/docs/validation/2026-09-09_calibration_and_model_matching_CN.md",
+      "source_url": "https://github.com/lucian-dw/usct-benchlab/blob/71d763812811e144ad09575c582493466bc2012c/docs/validation/2026-09-09_calibration_and_model_matching_CN.md",
+      "version": "71d763812811e144ad09575c582493466bc2012c",
+      "local_path": "sources/usct-benchlab/71d763812811e144ad09575c582493466bc2012c/docs/validation/2026-09-09_calibration_and_model_matching_CN.md"
+    }
+  ]
+}

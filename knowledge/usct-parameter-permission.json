@@ -1,0 +1,36 @@
+{
+  "card_id": "usct-parameter-permission",
+  "topic": "参数数值合法性与研究批准范围不同",
+  "conditions": {
+    "modality": "usct",
+    "observation_domain": "*",
+    "physics_model": "*",
+    "version": "71d763812811e144ad09575c582493466bc2012c",
+    "symptom": "parameter_admission",
+    "case_id": "*",
+    "physics_variant": "*",
+    "protocol_id": "*",
+    "partition": "*",
+    "algorithm": "*",
+    "units": "*",
+    "observation_units": "*"
+  },
+  "action": "按选定版本 typed schema 核对 exposure；advanced 字段须有研究者批准的范围，internal 字段不开放给模型。",
+  "observation": "该 pin 的参数合同提供 agent、advanced、internal 暴露级别，并由共同配置入口验证。",
+  "interpretation": "模型能提出的参数是 schema 与 StudyPolicy 的交集。数值范围不是已验证的有效搜索区间。 此处通配仅表示参数授权规则与算法、评价协议和单位无关，不表示数值效果通用。",
+  "hypothesis": "限定单变量范围可能减少无效实验；尚无本项目实验依据。",
+  "evidence": [
+    "https://github.com/lucian-dw/usct-benchlab/blob/71d763812811e144ad09575c582493466bc2012c/docs/parameter_contract.md"
+  ],
+  "counterexamples": [],
+  "status": "candidate",
+  "references": [
+    {
+      "kind": "source",
+      "id": "https://github.com/lucian-dw/usct-benchlab/blob/71d763812811e144ad09575c582493466bc2012c/docs/parameter_contract.md",
+      "source_url": "https://github.com/lucian-dw/usct-benchlab/blob/71d763812811e144ad09575c582493466bc2012c/docs/parameter_contract.md",
+      "version": "71d763812811e144ad09575c582493466bc2012c",
+      "local_path": "sources/usct-benchlab/71d763812811e144ad09575c582493466bc2012c/docs/parameter_contract.md"
+    }
+  ]
+}

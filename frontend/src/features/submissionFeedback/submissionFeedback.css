@@ -1,0 +1,9 @@
+.submission-recovery { margin: 0 0 10px; padding: 12px 16px; border: 1px solid var(--line, #d9dfdc); border-radius: 14px; background: var(--surface, #f6f8f7); font-size: 13px; }
+.submission-recovery p { margin: 6px 0; }
+.submission-recovery pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow: auto; }
+.submission-recovery small { display: block; overflow-wrap: anywhere; margin: 6px 0; }
+.submission-recovery-actions { display: flex; gap: 10px; margin-top: 8px; }
+.submission-recovery textarea { width: 100%; min-height: 80px; margin-top: 8px; }
+.submission-echo-status { font-size: 12px; opacity: .65; margin: 6px 0; text-align: right; }
+
+.submission-sync { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; font-size: 12px; color: var(--muted); }

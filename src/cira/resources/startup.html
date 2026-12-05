@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>CIRA</title>
+  <style>
+    :root {
+      --ground: #ffffff;
+      --muted: #626c65;
+      --ink: #17694c;
+      --bracket: #12523b;
+      --accent: #3ea87a;
+      --cell-bg: #f7fbf9;
+      --cell-hi: #d4e4dc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101613;
+        --muted: #a8b4ad;
+        --ink: #9ad4b4;
+        --bracket: #5ec492;
+        --accent: #3ea87a;
+        --cell-bg: #16231c;
+        --cell-hi: #284535;
+      }
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--ground);
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    body {
+      display: grid;
+      place-items: center;
+    }
+    main {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    p {
+      margin: 0;
+      font-size: 13.5px;
+      letter-spacing: 0.01em;
+    }
+  </style>
+</head>
+<body>
+  <main role="status" aria-label="正在启动 CIRA 工作台">
+    <svg viewBox="0 0 412 220" width="156" height="84" fill="none" role="img" aria-label="CIRA">
+      <defs>
+        <linearGradient id="cira-splash-cone" x1="146" y1="110" x2="80" y2="110" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="var(--ink)" stop-opacity="0.22" />
+          <stop offset="55%" stop-color="var(--accent)" stop-opacity="0.10" />
+          <stop offset="100%" stop-color="var(--cell-bg)" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g>
+        <rect x="78" y="78" width="64" height="64" rx="2" fill="var(--cell-bg)" />
+        <g stroke="var(--cell-hi)" stroke-width="1">
+          <line x1="78" y1="94" x2="142" y2="94" />
+          <line x1="78" y1="110" x2="142" y2="110" />
+          <line x1="78" y1="126" x2="142" y2="126" />
+          <line x1="94" y1="78" x2="94" y2="142" />
+          <line x1="110" y1="78" x2="110" y2="142" />
+          <line x1="126" y1="78" x2="126" y2="142" />
+          <rect x="78" y="78" width="64" height="64" rx="2" fill="none" />
+        </g>
+      </g>
+      <polygon points="146.5,103.6 92,86 92,134 146.5,116.4" fill="url(#cira-splash-cone)" />
+      <g stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path stroke="var(--bracket)" d="M 73 91 V 75 Q 73 73 75 73 H 91" />
+        <path stroke="var(--bracket)" d="M 129 73 H 145 Q 147 73 147 75 V 91" />
+        <path stroke="var(--bracket)" d="M 147 129 V 145 Q 147 147 145 147 H 129" />
+        <path stroke="var(--accent)" d="M 91 147 H 75 Q 73 147 73 145 V 129" />
+      </g>
+      <path fill="var(--ink)" d="M 192.9 54.1 A 100 100 0 1 0 192.9 165.9 L 169.5 149.8 C 178.5 138.5 193.5 126.8 221.1 119.2 A 0.8 0.8 0 0 0 220.8 117.7 C 188.5 123.6 164.5 145.0 152.8 157.6 A 64 64 0 1 1 152.8 62.4 C 164.5 75.0 188.5 96.4 220.8 102.3 A 0.8 0.8 0 0 0 221.1 100.8 C 193.5 93.2 178.5 81.5 169.5 70.2 Z" />
+      <path fill="var(--ink)" d="M 146.5 103.6 Q 182 107.6 218.5 109.1 A 0.9 0.9 0 0 1 218.5 110.9 Q 182 112.4 146.5 116.4 Z" />
+      <g fill="var(--ink)">
+        <rect x="239" y="73" width="15.5" height="74" rx="1.2" />
+        <path fill-rule="evenodd" d="M 271 73 H 302.5 C 318.2 73 328.2 81.8 328.2 95.8 C 328.2 106.5 322.2 114.2 312.2 117.2 L 330.8 147 H 312.8 L 296.4 119.5 H 286.2 V 147 H 271 Z M 286.2 86.2 V 106.8 H 301 C 308.6 106.8 312.8 102.8 312.8 96.4 C 312.8 90 308.6 86.2 301 86.2 Z" />
+        <path fill-rule="evenodd" d="M 361.5 72.5 H 377.5 L 404.5 147 H 388 L 382 129.5 H 356.5 L 350.5 147 H 334.5 Z M 369.3 90.8 L 360.8 116.5 H 377.8 Z" />
+      </g>
+    </svg>
+    <p>正在打开研究工作空间…</p>
+  </main>
+</body>
+</html>

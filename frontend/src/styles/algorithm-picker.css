@@ -1,0 +1,448 @@
+/* Quiet Precision — Grouped searchable AlgorithmPicker & segmented variant switcher.
+ * Strictly adheres to tokens.css light/dark tokens; zero transitions on keyboard list highlight.
+ */
+
+.algo-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  width: 100%;
+}
+
+.algo-picker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-control);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.algo-picker-trigger:hover:not(:disabled),
+.algo-picker-trigger.is-open {
+  border-color: var(--accent);
+}
+
+.algo-picker-trigger.is-open {
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.algo-picker-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.algo-picker-trigger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.algo-picker-trigger-value {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.algo-picker-trigger-short {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.algo-picker-trigger-sub {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.algo-picker-trigger-variant {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--text-2xs);
+  font-weight: 550;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.algo-picker-chevron {
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 180ms var(--ease-out);
+}
+
+.algo-picker-trigger.is-open .algo-picker-chevron {
+  transform: rotate(180deg);
+}
+
+/* Popover panel */
+.algo-picker-popover {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-popover);
+  overflow: hidden;
+}
+
+.algo-picker-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-subtle);
+  flex-shrink: 0;
+}
+
+.algo-picker-search-icon {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.algo-picker-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  outline: none;
+  padding: 2px 0;
+}
+
+.algo-picker-search-input::placeholder {
+  color: var(--muted);
+}
+
+.algo-picker-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.algo-picker-search-clear:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.algo-picker-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--control-line) transparent;
+}
+
+.algo-picker-group + .algo-picker-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.algo-picker-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 4px 8px 5px;
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  color: var(--subtle);
+  letter-spacing: 0.01em;
+}
+
+.algo-picker-group-head small {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Zero transition on list option highlight (high-frequency keyboard navigation rule). */
+.algo-picker-option {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.algo-picker-option.is-active {
+  background: var(--hover);
+}
+
+.algo-picker-option[aria-selected="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.algo-picker-option[aria-selected="true"].is-active {
+  background: var(--selected);
+}
+
+.algo-picker-option[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.algo-picker-option[aria-disabled="true"]:hover,
+.algo-picker-option[aria-disabled="true"].is-active {
+  background: transparent;
+}
+
+.algo-picker-option-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.algo-picker-option-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+  min-width: 0;
+}
+
+.algo-picker-option-short {
+  font-weight: 600;
+  color: inherit;
+}
+
+.algo-picker-option[aria-disabled="true"] .algo-picker-option-short {
+  font-weight: 550;
+  color: var(--muted);
+}
+
+.algo-picker-option-sub {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.algo-picker-option[aria-selected="true"] .algo-picker-option-sub {
+  color: color-mix(in srgb, var(--accent) 78%, var(--muted));
+}
+
+.algo-picker-option-blocker {
+  display: block;
+  font-size: var(--text-2xs);
+  line-height: 1.45;
+  color: var(--warning);
+  overflow-wrap: anywhere;
+}
+
+.algo-picker-option-aside {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.algo-picker-variant-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.algo-picker-option[aria-selected="true"] .algo-picker-variant-count {
+  border-color: var(--accent-border);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.algo-picker-check {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.algo-picker-empty {
+  padding: 18px 12px;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+/* Independent variant segmented switcher */
+.algo-picker-variants {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.algo-picker-variants-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.algo-picker-variants-label {
+  font-size: var(--text-2xs);
+  font-weight: 550;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.algo-picker-variant-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-subtle);
+  max-width: 100%;
+}
+
+.algo-picker-variant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 3px 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.algo-picker-variant-btn:hover:not(:disabled):not(.is-selected) {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.algo-picker-variant-btn.is-selected,
+.algo-picker-variant-btn.is-selected:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: var(--shadow-control);
+}
+
+.algo-picker-variant-btn.is-blocked,
+.algo-picker-variant-btn:disabled {
+  color: var(--muted);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.algo-picker-variant-btn.is-blocked svg {
+  color: var(--warning);
+  flex-shrink: 0;
+}
+
+.algo-picker-variant-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.algo-picker-variant-hint {
+  margin: 0;
+  font-size: var(--text-2xs);
+  line-height: 1.5;
+  color: var(--warning);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .algo-picker-chevron,
+  .algo-picker-popover {
+    transition: opacity var(--dur-fast) ease;
+  }
+
+  .algo-picker-trigger.is-open .algo-picker-chevron {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .algo-picker-trigger {
+    min-height: 42px;
+  }
+
+  .algo-picker-option {
+    min-height: 42px;
+  }
+
+  .algo-picker-variant-btn {
+    min-height: 32px;
+  }
+}

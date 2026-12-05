@@ -1,0 +1,21 @@
+{
+  "study_id": "ct-smoke",
+  "objective": "One tiny real CT numerical smoke run on Linux CPU, no production GPU claim",
+  "backend": "ct",
+  "algorithm": "fbp",
+  "case_id": "ct-smoke",
+  "evaluation": {
+    "protocol_id": "ct-smoke-v1",
+    "partition": "smoke",
+    "metric": "image.rmse",
+    "units": "normalized"
+  },
+  "policy": {
+    "parameters": {},
+    "max_runs": 1,
+    "total_seconds": 60,
+    "per_run_seconds": 60,
+    "approved_by": "user authorized tiny A100 development smoke"
+  },
+  "run_seconds": 60
+}

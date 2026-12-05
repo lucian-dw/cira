@@ -1,0 +1,28 @@
+{
+  "study_id": "fake-demo",
+  "objective": "Verify the research workflow using an explicitly simulated phantom and reconstruction.",
+  "backend": "fake",
+  "algorithm": "fake-reconstruction",
+  "case_id": "synthetic-phantom",
+  "evaluation": {
+    "protocol_id": "fake-phantom-v1",
+    "partition": "validation",
+    "metric": "image.rmse",
+    "units": "normalized",
+    "evaluator": "fake.evaluator.v1"
+  },
+  "policy": {
+    "parameters": {
+      "noise": {"kind": "float", "low": 0, "high": 0.5},
+      "delay": {"kind": "float", "low": 0, "high": 30}
+    },
+    "max_runs": 4,
+    "total_seconds": 40,
+    "per_run_seconds": 10,
+    "approved_by": "local simulation example"
+  },
+  "baseline_parameters": {"noise": 0.2, "delay": 0.05},
+  "candidates": [{"noise": 0.08}, {"noise": 0.12}],
+  "seed": 7,
+  "run_seconds": 10
+}

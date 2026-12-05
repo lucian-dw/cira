@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use CIRA in academic research or publications, please cite it using the metadata below."
+type: software
+title: "CIRA: Computational Imaging Research Agent"
+abstract: >-
+  CIRA is a persistent agent harness and interactive research workbench for
+  computational imaging and inverse problems (CT, MRI, Deconvolution, EIT, FTTT,
+  and USCT), separating LLM reasoning, human-in-the-loop authorization,
+  reproducible numerical workflows, and auditable scientific artifacts.
+version: "1.0.0"
+date-released: "2026-12-04"
+repository-code: "https://github.com/lucian-dw/cira"
+url: "https://lucian-dw.github.io/cira/"
+license: AGPL-3.0-only
+authors:
+  - family-names: Wu
+    given-names: Dalong
+    email: dalongwu@sjtu.edu.cn
+  - family-names: Xia
+    given-names: Wenzhou
+    email: xwz.hhh@sjtu.edu.cn
+  - family-names: Gao
+    given-names: Dongxu
+  - family-names: Zhao
+    given-names: Xiyuan
+  - family-names: Xu
+    given-names: Jingbo
+  - family-names: Ye
+    given-names: Bangguo
+  - family-names: Cao
+    given-names: Xiang
+  - family-names: Ding
+    given-names: Qiaoqiao
+  - family-names: Liang
+    given-names: Jingwei
+  - family-names: Zhang
+    given-names: Xiaoqun
+keywords:
+  - computational imaging
+  - inverse problems
+  - agent harness
+  - scientific workflows
+  - image reconstruction
+  - ultrasound computed tomography
+  - computed tomography
+  - magnetic resonance imaging
+  - electrical impedance tomography
