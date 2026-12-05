@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://lucian-dw.github.io/cira/">
+  <a href="https://cira-imaging.github.io/">
     <img src="docs/assets/cira-logo-light.svg" alt="CIRA — Computational Imaging Research Agent" width="210" />
   </a>
 
@@ -11,7 +11,7 @@
   </p>
 
   <p>
-    <a href="https://lucian-dw.github.io/cira/"><strong>在线发布页与下载</strong></a>
+    <a href="https://cira-imaging.github.io/"><strong>在线发布页与下载</strong></a>
     &nbsp;&middot;&nbsp;
     <a href="README.md">English</a> | <strong>简体中文</strong>
     &nbsp;&middot;&nbsp;
@@ -22,12 +22,12 @@
 </div>
 
 <p align="center">
-  <a href="https://lucian-dw.github.io/cira/">
+  <a href="https://cira-imaging.github.io/">
     <img src="docs/assets/cira-workbench-home-light.png" alt="CIRA 桌面工作台主界面（支持浅色与深色模式）" width="100%" />
   </a>
   <br />
   <sub>
-    CIRA 桌面工作台主界面（支持浅色与深色模式）。更多交互式工作流演示请访问 <a href="https://lucian-dw.github.io/cira/">CIRA 在线发布页</a>。
+    CIRA 桌面工作台主界面（支持浅色与深色模式）。更多交互式工作流演示请访问 <a href="https://cira-imaging.github.io/">CIRA 在线发布页</a>。
   </sub>
 </p>
 
@@ -68,7 +68,7 @@
 
 ### 桌面安装包（推荐）
 
-前往 [CIRA 在线发布页](https://lucian-dw.github.io/cira/#download) 或 [GitHub Releases](https://github.com/lucian-dw/cira/releases) 直接下载 **macOS**、**Windows**、**Linux** 桌面安装程序。
+前往 [CIRA 在线发布页](https://cira-imaging.github.io/#download) 或 [GitHub Releases](https://github.com/lucian-dw/cira/releases) 直接下载 **macOS**、**Windows**、**Linux** 桌面安装程序。
 
 ### 从源码一键启动
 

@@ -10,7 +10,7 @@ abstract: >-
 version: "1.0.0"
 date-released: "2026-12-04"
 repository-code: "https://github.com/lucian-dw/cira"
-url: "https://lucian-dw.github.io/cira/"
+url: "https://cira-imaging.github.io/"
 license: AGPL-3.0-only
 authors:
   - family-names: Wu

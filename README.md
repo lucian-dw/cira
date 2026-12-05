@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://lucian-dw.github.io/cira/">
+  <a href="https://cira-imaging.github.io/">
     <img src="docs/assets/cira-logo-light.svg" alt="CIRA — Computational Imaging Research Agent" width="210" />
   </a>
 
@@ -12,7 +12,7 @@
   </p>
 
   <p>
-    <a href="https://lucian-dw.github.io/cira/"><strong>Live Showcase &amp; Download</strong></a>
+    <a href="https://cira-imaging.github.io/"><strong>Live Showcase &amp; Download</strong></a>
     &nbsp;&middot;&nbsp;
     <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
     &nbsp;&middot;&nbsp;
@@ -23,12 +23,12 @@
 </div>
 
 <p align="center">
-  <a href="https://lucian-dw.github.io/cira/">
+  <a href="https://cira-imaging.github.io/">
     <img src="docs/assets/cira-workbench-home-light.png" alt="CIRA Desktop Workbench" width="100%" />
   </a>
   <br />
   <sub>
-    CIRA Desktop Workbench (supports Light &amp; Dark themes). Visit the <a href="https://lucian-dw.github.io/cira/">interactive showcase</a> for guided walkthroughs.
+    CIRA Desktop Workbench (supports Light &amp; Dark themes). Visit the <a href="https://cira-imaging.github.io/">interactive showcase</a> for guided walkthroughs.
     <br />
     <em>Note: The desktop UI ships in Simplified Chinese while preserving standard English scientific terminology; model responses follow your prompt language.</em>
   </sub>
@@ -71,7 +71,7 @@ Generic coding agents write one-off scripts where physical units drift, stopping
 
 ### Desktop Installers (Recommended)
 
-Download prebuilt installers for **macOS**, **Windows**, and **Linux** from the [CIRA Release Page](https://lucian-dw.github.io/cira/#download) or [GitHub Releases](https://github.com/lucian-dw/cira/releases).
+Download prebuilt installers for **macOS**, **Windows**, and **Linux** from the [CIRA Release Page](https://cira-imaging.github.io/#download) or [GitHub Releases](https://github.com/lucian-dw/cira/releases).
 
 ### Launch from Source
 
